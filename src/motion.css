@@ -892,3 +892,156 @@ article.chosen {
     display: none;
   }
 }
+.brand img {
+  width: 115px;
+  height: 115px;
+  position: static;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+header .brand {
+  height: 87px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+header .bar {
+  padding-inline: 6px;
+}
+header {
+  border-radius: 45px;
+}
+footer .brand img {
+  width: 168px;
+  height: 168px;
+}
+* {
+  scroll-margin-top: 110px;
+}
+.artwork {
+  background-size: 202% 202%;
+  width: 100%;
+  height: 100%;
+  transition: scale 0.55s;
+}
+.product1 {
+  background-position: 0 0;
+}
+.product4 {
+  background-position: 100% 0;
+}
+.product5 {
+  background-position: 0 100%;
+}
+.product6 {
+  background-position: 100% 100%;
+}
+.preview .artwork {
+  animation: slideIn 0.65s both;
+}
+.project:hover .artwork,
+.preview:hover .artwork {
+  scale: 1.05;
+}
+.stats strong {
+  font-variant-numeric: tabular-nums;
+}
+.track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  width: 100%;
+  gap: 8px;
+}
+.track:hover {
+  color: white;
+  background: #123aaf;
+}
+.track span:first-child {
+  animation: appear 0.45s both;
+}
+.trackline {
+  height: 4px;
+  background: var(--mint);
+  transition: width 0.8s;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+.cycle {
+  float: right;
+  background: #ecf3ff;
+  color: #1b459d;
+  padding: 9px 16px;
+  border-radius: 25px;
+  font-size: 13px;
+}
+.stages button {
+  position: relative;
+}
+.cycling button[aria-pressed="true"] {
+  border-color: var(--line);
+}
+.cycling button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 3px;
+  background: var(--blue);
+  animation: load 4.6s linear;
+  transform-origin: left;
+}
+@media (max-width: 1050px) {
+  header .brand {
+    height: 75px;
+  }
+  .brand img {
+    width: 96px;
+    height: 96px;
+  }
+}
+@media (max-width: 850px) {
+  header .brand {
+    height: 68px;
+  }
+  .brand img {
+    width: 89px;
+    height: 89px;
+  }
+  .controls {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .segments {
+    order: 4;
+    width: 100%;
+  }
+  .segments button {
+    padding: 11px 2px;
+  }
+  .toolbar div {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .toolbar small {
+    white-space: nowrap;
+  }
+  .brand {
+    justify-content: center;
+  }
+}
+@media (max-width: 360px) {
+  header .bar {
+    gap: 6px;
+  }
+  .brand img {
+    width: 84px;
+    height: 84px;
+  }
+}

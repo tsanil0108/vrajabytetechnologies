@@ -1,5 +1,16 @@
 import { useState, useEffect, useRef } from "react";
-const order = [2, 0, 8, 7, 9, 3];
+import software from "./assets/software.webp";
+const order = [2, 0, 6, 8, 4, 7, 1, 9, 5, 3];
+export function Artwork({ id, name }) {
+  return (
+    <div
+      role="img"
+      aria-label={name + " concept illustration"}
+      className={"artwork product" + id}
+      style={{ backgroundImage: "url(" + software + ")" }}
+    />
+  );
+}
 const brands = [
   "Hello Packers",
   "Elegance Heights",
@@ -17,20 +28,32 @@ function Counters() {
   const [progress, set] = useState(() =>
     matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0,
   );
+  const statsRef = useRef(null);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame;
-    const start = performance.now();
-    function tick(now) {
-      let t = Math.min(1, Math.max(0, (now - start) / 1400));
-      set(1 - (1 - t) ** 3);
-      if (t < 1) frame = requestAnimationFrame(tick);
-    }
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    const watcher = new IntersectionObserver(
+      ([entry]) => {
+        cancelAnimationFrame(frame);
+        if (!entry.isIntersecting) return;
+        const start = performance.now();
+        function tick(now) {
+          let t = Math.min(1, Math.max(0, (now - start) / 2100));
+          set(1 - (1 - t) ** 2);
+          if (t < 1) frame = requestAnimationFrame(tick);
+        }
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.25 },
+    );
+    watcher.observe(statsRef.current);
+    return () => {
+      watcher.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, []);
   return (
-    <div className="stats wrap">
+    <div ref={statsRef} className="stats wrap">
       {stats.map(([value, name]) => (
         <div key={name}>
           <strong>{Math.round(progress * value)}</strong> {name}
@@ -52,6 +75,7 @@ export function Showcase({ projects, images, urls }) {
   }, [pos, paused]);
   const id = order[pos];
   const name = projects[id][0];
+  const shot = images["./assets/work" + id + ".webp"];
   function choose(n) {
     go((n + order.length) % order.length);
   }
@@ -109,7 +133,7 @@ export function Showcase({ projects, images, urls }) {
                   ● <b>●</b> <i>●</i>
                 </span>
                 <div>{new URL(urls[id]).hostname}</div>
-                <small>LIVE SITE ↗</small>
+                <small>{shot ? "LIVE SITE ↗" : "CONCEPT ↗"}</small>
               </div>
               <a
                 href={urls[id]}
@@ -118,15 +142,15 @@ export function Showcase({ projects, images, urls }) {
                 className="preview"
                 aria-label={"Open " + name}
               >
-                <img
-                  key={id}
-                  alt={name + " homepage"}
-                  src={images["./assets/work" + id + ".webp"]}
-                />
+                {shot ? (
+                  <img key={id} alt={name + " homepage"} src={shot} />
+                ) : (
+                  <Artwork key={id} id={id} name={name} />
+                )}
               </a>
             </div>
             <div className="controls">
-              <strong>0{pos + 1}</strong>
+              <strong>{String(pos + 1).padStart(2, "0")}</strong>
               <span>{name}</span>
               <div className="segments">
                 {order.map((idx, n) => (
@@ -183,6 +207,19 @@ export function Story({ images }) {
     () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [step, set] = useState(0);
+  const [auto, cycle] = useState(
+    () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  useEffect(() => {
+    if (!auto) return;
+    const id = setInterval(() => set((s) => (s + 1) % 4), 4600);
+    return () => clearInterval(id);
+  }, [auto]);
+  function pick(i) {
+    cycle(false);
+    set(i);
+  }
+
   const [expanded, expand] = useState(false);
   const dialog = useRef(null);
   const steps = [
@@ -273,13 +310,16 @@ export function Story({ images }) {
         </div>
       </section>
       <section className="wrap process" id="process">
+        <button className="cycle" onClick={() => cycle(!auto)}>
+          {auto ? "Ⅱ Pause" : "▶ Play"}
+        </button>
         <label>● OUR PROCESS</label>
         <h2>
           From first call <em>to launch.</em>
         </h2>
-        <div className="stages">
+        <div className={auto ? "stages cycling" : "stages"}>
           {steps.map(([s], i) => (
-            <button key={s} aria-pressed={step === i} onClick={() => set(i)}>
+            <button key={s} aria-pressed={step === i} onClick={() => pick(i)}>
               0{i + 1} {s}
             </button>
           ))}
@@ -287,7 +327,7 @@ export function Story({ images }) {
         <div className="explain" key={step}>
           <b>0{step + 1}</b>
           <p>{steps[step][1]}</p>
-          <button onClick={() => set((step + 1) % 4)} aria-label="Next step">
+          <button onClick={() => pick((step + 1) % 4)} aria-label="Next step">
             →
           </button>
         </div>

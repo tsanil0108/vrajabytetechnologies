@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import logo from "./assets/anil.png";
-import { Showcase, Story, Packages } from "./Showcase";
+import { Artwork, Showcase, Story, Packages } from "./Showcase";
 import urls from "./urls.json";
 import Contact, { LeadForm } from "./components/Contact";
 import "./studio.css";
@@ -87,14 +87,37 @@ const note =
 function Brand() {
   return (
     <a href="#home" className="brand">
-      <span>
-        <img src={logo} alt="" />
-      </span>
-      <div>
-        Vraja<b>Byte</b>
-        <small>TECHNOLOGIES</small>
-      </div>
+      <img src={logo} alt="VrajaByte Technologies — Home" />
     </a>
+  );
+}
+
+function Tracking() {
+  const [stage, setStage] = useState(0);
+  const [active, run] = useState(
+    () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  useEffect(() => {
+    if (!active) return;
+    const id = setInterval(() => setStage((s) => (s + 1) % 4), 3000);
+    return () => clearInterval(id);
+  }, [active]);
+  return (
+    <button
+      className="track"
+      onClick={() => run(!active)}
+      aria-label={active ? "Pause tracking demo" : "Play tracking demo"}
+    >
+      <span key={stage}>
+        {
+          ["Booking confirmed", "Truck assigned", "On the road", "Delivered ✓"][
+            stage
+          ]
+        }
+      </span>{" "}
+      {active ? "Ⅱ" : "▶"}
+      <span className="trackline" style={{ width: (stage + 1) * 25 + "%" }} />
+    </button>
   );
 }
 
@@ -139,10 +162,7 @@ function Work() {
                       alt={name + " website preview"}
                     />
                   ) : (
-                    <div className={"product tone" + i}>
-                      <small>SOFTWARE / 0{i}</small>
-                      {name}
-                    </div>
+                    <Artwork id={i} name={name} />
                   )}
                 </div>
                 <h3>
@@ -172,7 +192,7 @@ function Work() {
                 <br />┊<br />◉ Kothrud, Pune
               </div>
               <p>2 BHK • 24 boxes</p>
-              <div className="track">Truck assigned ✓</div>
+              <Tracking />
             </div>
           </article>
         )}
