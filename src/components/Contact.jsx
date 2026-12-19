@@ -3,7 +3,7 @@ import emailjs from "@emailjs/browser";
 const EMAILJS_SERVICE_ID = "service_s157tkm";
 const EMAILJS_TEMPLATE_ID = "template_fw1i5at";
 const EMAILJS_PUBLIC_KEY = "eOZoZTm93KEmnzfUx";
-export default function Contact({ services }) {
+export default function Contact({ services, initialService }) {
   return (
     <section id="contact">
       <div className="wrap split">
@@ -21,18 +21,18 @@ export default function Contact({ services }) {
             Chat on WhatsApp ↗
           </a>
         </div>
-        <LeadForm services={services} />
+        <LeadForm services={services} initialService={initialService} />
       </div>
     </section>
   );
 }
 
-export function LeadForm({ services, quote }) {
+export function LeadForm({ services, quote, initialService = "" }) {
   const [form, setForm] = useState({
     name: "",
     phone: "",
     email: "",
-    service: "",
+    service: initialService,
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
@@ -80,7 +80,13 @@ export function LeadForm({ services, quote }) {
       )
       .then(() => {
         setSubmitted(true);
-        setForm({ name: "", phone: "", email: "", service: "", message: "" });
+        setForm({
+          name: "",
+          phone: "",
+          email: "",
+          service: initialService,
+          message: "",
+        });
       })
       .catch(() =>
         setError(

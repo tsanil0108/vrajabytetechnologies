@@ -11,14 +11,51 @@ export function Artwork({ id, name }) {
     />
   );
 }
-const brands = [
-  "Hello Packers",
-  "Elegance Heights",
-  "APM Relocation",
-  "Jimkey Ecopower",
-  "Herga’s Solutions",
-  "Elite Cargo",
-];
+const clientIds = [0, 2, 3, 8, 7, 9, 1];
+function Clients({ projects, urls }) {
+  const [still, setStill] = useState(
+    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  return (
+    <div className="ribbon">
+      <div className="clientHeading">
+        <label>CLIENTS & PROJECTS</label>
+        <button
+          aria-label={still ? "Play logos" : "Pause logos"}
+          onClick={() => setStill(!still)}
+        >
+          {still ? "▶" : "Ⅱ"}
+        </button>
+      </div>
+      <div className={"logoRail" + (still ? " still" : "")}>
+        {[0, 1, 2].map((n) => (
+          <div className="logoRow" key={n} aria-hidden={n !== 0}>
+            {clientIds.map((id) => (
+              <a
+                className={"logoTile logo" + id}
+                tabIndex={n === 0 ? 0 : -1}
+                href={urls[id]}
+                target="_blank"
+                rel="noreferrer"
+                key={id}
+                aria-label={projects[id][0]}
+              >
+                <img
+                  src={
+                    "/clients/" + id + ([1, 3].includes(id) ? ".svg" : ".webp")
+                  }
+                  alt={projects[id][0]}
+                  loading="lazy"
+                />
+                {[1, 2, 3, 9].includes(id) && <span>{projects[id][0]}</span>}
+              </a>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 const stats = [
   [10, "projects featured"],
   [6, "service areas"],
@@ -84,13 +121,24 @@ export function Showcase({ projects, images, urls }) {
       <div className="hero">
         <div className="wrap heroGrid">
           <div className="intro">
-            <label>● WEB · APPS · PERFORMANCE ADS</label>
+            <label className="eyebrow">Websites · Apps · Performance ads</label>
             <h1>
               <span>
                 <b>Turn clicks</b>
               </span>
               <span>
-                <em>into real</em>
+                <em>
+                  into real
+                  <svg viewBox="0 0 300 19" aria-hidden="true">
+                    <path
+                      d="M3 15Q118 -3 295 10"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="6"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </em>
               </span>
               <span>
                 <b>
@@ -184,21 +232,7 @@ export function Showcase({ projects, images, urls }) {
         </div>
         <Counters />
       </div>
-      <div className="ribbon">
-        <label>BUSINESSES WE WORK WITH</label>
-        <div className="belt">
-          {[0, 1, 2, 3].map((n) => (
-            <div key={n} aria-hidden={n !== 0}>
-              {brands.map((s, i) => (
-                <strong key={s}>
-                  <b>{["◈", "✧", "▰", "✳", "◉", "⬡"][i]}</b>
-                  {s}
-                </strong>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
+      <Clients projects={projects} urls={urls} />
     </>
   );
 }

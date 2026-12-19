@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -26,3 +26,4 @@
     "vite": "^8.0.12"
   }
 }
+

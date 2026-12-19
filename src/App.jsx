@@ -1,10 +1,11 @@
 import { useState, useRef, useEffect } from "react";
-import logo from "./assets/anil.png";
+import { catalog, groups, pagePath } from "./catalog.js";
 import { Artwork, Showcase, Story, Packages } from "./Showcase";
 import urls from "./urls.json";
 import Contact, { LeadForm } from "./components/Contact";
 import "./studio.css";
 import "./motion.css";
+import "./refresh.css";
 
 const images = import.meta.glob("./assets/work*.webp", {
   eager: true,
@@ -24,62 +25,6 @@ const projects = [
   ["Jimkey Ecopower", "Environmental compliance and resource recovery"],
   ["Elite Cargo", "Packing, transport and moving enquiries"],
 ];
-const groups = [
-  [
-    "Websites",
-    "From a single campaign page to an online shop with checkout.",
-    [
-      ["Landing page", 3999],
-      ["Basic website", 4999],
-      ["Business website", 9999],
-      ["Custom website", 19999],
-      ["E-commerce website", 24999],
-    ],
-  ],
-  [
-    "Custom software",
-    "Manage leads, customers and daily operations in one place.",
-    [
-      ["Custom software", 34999],
-      ["CRM development", 28000],
-      ["ERP development", 49999],
-    ],
-  ],
-  [
-    "Mobile apps",
-    "Turn booking, tracking and payment flows into an app.",
-    [
-      ["Android app", 29999],
-      ["Android + iOS app", 59999],
-    ],
-  ],
-  [
-    "Performance marketing",
-    "Reach people on Google Search, Instagram and Facebook.",
-    [
-      ["Google Ads", 5999, true],
-      ["Meta Ads", 4999, true],
-      ["Google + Meta Ads", 9999, true],
-    ],
-  ],
-  [
-    "AI & automation",
-    "Answer enquiries, route leads and schedule follow-ups.",
-    [
-      ["WhatsApp automation", 14999],
-      ["AI chatbot", 19999],
-    ],
-  ],
-  [
-    "Brand & search",
-    "Build a visual identity and help customers find you.",
-    [
-      ["Logo design", 1499],
-      ["Social media marketing", 7999, true],
-      ["SEO", 5999, true],
-    ],
-  ],
-];
 const services = groups.flatMap((g) => g[2]);
 const price = ([, v, m]) => money(v) + (m ? " / month" : "");
 const note =
@@ -87,7 +32,12 @@ const note =
 function Brand() {
   return (
     <a href="#home" className="brand">
-      <img src={logo} alt="VrajaByte Technologies — Home" />
+      <img
+        src="/vrajabyte.webp"
+        width="100"
+        height="100"
+        alt="VrajaByte Technologies — Home"
+      />
     </a>
   );
 }
@@ -355,10 +305,141 @@ function Quote({ selected, toggle, open }) {
     </section>
   );
 }
-export default function App() {
+function ServicePage({ entry }) {
+  const [group, item, , title, summary, example, features, work] = entry;
+  const chosen = groups[group][2][item];
+  const [selected, set] = useState([chosen[0]]);
+  const project = projects[work];
+  const shot = images["./assets/work" + work + ".webp"];
+  return (
+    <div id="home" className="detail">
+      <header>
+        <div className="wrap bar">
+          <a className="brand" href="/">
+            <img
+              src="/vrajabyte.webp"
+              alt="VrajaByte Technologies"
+              width="100"
+              height="100"
+            />
+          </a>
+          <a className="return" href="/#services">
+            All services
+          </a>
+          <a className="btn" href="#pricing">
+            Get a quote ↗
+          </a>
+        </div>
+      </header>
+      <main>
+        <div className="detailTop">
+          <div className="wrap">
+            <a className="back" href="/">
+              Home
+            </a>{" "}
+            / <a href="/#services">Services</a> / {groups[group][0]}
+            <h1>{title}</h1>
+            <p>{summary}</p>
+            <a className="btn" href="#pricing">
+              From {price(chosen)} ↘
+            </a>{" "}
+            <a className="btn outline" href="#contact">
+              Discuss your project ↗
+            </a>
+          </div>
+        </div>
+        <section className="wrap deep">
+          <div>
+            <label>HOW WE WORK</label>
+            <h2>
+              Planning your <em>project.</em>
+            </h2>
+            <p>{example}</p>
+          </div>
+          <div className="scopeList">
+            <h3>What we can include</h3>
+            {features.map((f, i) => (
+              <div key={f}>
+                <b>0{i + 1}</b> {f}
+              </div>
+            ))}
+          </div>
+          {project && (
+            <a
+              href={urls[work]}
+              target="_blank"
+              rel="noreferrer"
+              className="project"
+            >
+              <div className="screen">
+                {shot ? (
+                  <img src={shot} loading="lazy" alt={project[0]} />
+                ) : (
+                  <Artwork id={work} name={project[0]} />
+                )}
+              </div>
+              <h3>{project[0]} ↗</h3>
+              <p>{project[1]}</p>
+            </a>
+          )}
+          <div>
+            <label>BEFORE WE QUOTE</label>
+            <h3>What should I send?</h3>
+            <p>
+              Share your current website or a brief, the customers you want to
+              reach and your timeline. We’ll confirm what the starting price
+              covers and quote any extras separately.
+            </p>
+            <a href="/#projects">See our portfolio ↗</a>
+          </div>
+        </section>
+        <Quote
+          selected={selected}
+          toggle={(s) => toggleSelection(set, s)}
+          open={() => document.querySelector("#estimate").showModal()}
+        />
+        <div className="wrap related">
+          <h2>
+            More <em>services.</em>
+          </h2>
+          {catalog
+            .filter((c) => c !== entry)
+            .map((c) => (
+              <a key={c[2]} href={pagePath(c)}>
+                {c[3]} ↗
+              </a>
+            ))}
+        </div>
+        <Contact services={services} initialService={chosen[0]} />
+      </main>
+      <footer className="wrap bar">
+        <a href="/">VrajaByte Technologies ↗</a>
+        <a href="/#faq">FAQs</a>
+        <a href="/#projects">Our work</a>
+        <a href={wa}>WhatsApp ↗</a>
+      </footer>
+    </div>
+  );
+}
+export default function App({ path = globalThis.location?.pathname || "/" }) {
+  const entry = catalog.find((c) => pagePath(c) === path.replace(/\/?$/, "/"));
+  return entry ? <ServicePage entry={entry} /> : <Home />;
+}
+function Home() {
   const [menu, setMenu] = useState(false),
     [selected, set] = useState([]);
   const scope = useRef(null);
+  useEffect(() => {
+    const dismiss = (e) => {
+      if (e.key === "Escape" || !e.target.closest?.("header")) setMenu(false);
+    };
+    document.addEventListener("click", dismiss);
+    document.addEventListener("keydown", dismiss);
+    return () => {
+      document.removeEventListener("click", dismiss);
+      document.removeEventListener("keydown", dismiss);
+    };
+  }, []);
   useEffect(() => {
     const observer = new IntersectionObserver((entries) =>
       entries.forEach((e) => {
@@ -385,21 +466,7 @@ export default function App() {
     };
   }, []);
   function toggle(s) {
-    set((old) =>
-      old.includes(s)
-        ? old.filter((k) => k !== s)
-        : [
-            ...old.filter(
-              (k) =>
-                !(
-                  k.endsWith("Ads") &&
-                  s.endsWith("Ads") &&
-                  (k.includes("+") || s.includes("+"))
-                ),
-            ),
-            s,
-          ],
-    );
+    toggleSelection(set, s);
   }
   return (
     <div ref={scope} id="home">
@@ -458,7 +525,18 @@ export default function App() {
                   <b className="glyph">{["⟨/⟩", "▥", "▯", "↗", "✦", "◎"][i]}</b>
                   <h3>{name}</h3>
                   <p>{desc}</p>
-                  <a href={"#price" + i}>View pricing ↗</a>
+                  <div className="serviceLinks">
+                    {catalog
+                      .filter((row) => row[0] === i)
+                      .map((row) => (
+                        <a key={row[2]} href={pagePath(row)}>
+                          {row[3]} ↗
+                        </a>
+                      ))}
+                  </div>
+                  <a className="priceLink" href={"#price" + i}>
+                    View pricing ↓
+                  </a>
                 </article>
               ))}
             </div>
@@ -549,5 +627,22 @@ export default function App() {
         <a href="#home">Back to top ↑</a>
       </footer>
     </div>
+  );
+}
+function toggleSelection(set, s) {
+  set((old) =>
+    old.includes(s)
+      ? old.filter((k) => k !== s)
+      : [
+          ...old.filter(
+            (k) =>
+              !(
+                k.endsWith("Ads") &&
+                s.endsWith("Ads") &&
+                (k.includes("+") || s.includes("+"))
+              ),
+          ),
+          s,
+        ],
   );
 }
