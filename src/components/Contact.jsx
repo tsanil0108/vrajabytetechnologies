@@ -42,7 +42,8 @@ export function LeadForm({ services, quote, initialService = "" }) {
   const handleChange = (e) => {
     setSubmitted(false);
     setError("");
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.currentTarget;
+    setForm((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e) => {
@@ -73,6 +74,7 @@ export function LeadForm({ services, quote, initialService = "" }) {
         {
           from_name: form.name,
           from_email: form.email,
+          phone: form.phone.trim(),
           service,
           message: details,
         },
@@ -100,6 +102,7 @@ export function LeadForm({ services, quote, initialService = "" }) {
     <form className="lead" onSubmit={handleSubmit}>
       <input
         name="name"
+        autoComplete="name"
         aria-label="Your name"
         placeholder="Your name"
         value={form.name}
@@ -109,21 +112,38 @@ export function LeadForm({ services, quote, initialService = "" }) {
       <input
         type="email"
         name="email"
+        autoComplete="email"
         aria-label="Email"
         placeholder="Email address"
         value={form.email}
         onChange={handleChange}
         required
       />
-      <input
-        type="tel"
-        name="phone"
-        placeholder="Phone (optional)"
-        aria-label="Phone"
-        value={form.phone}
-        onChange={handleChange}
-        maxLength={25}
-      />
+      <label className="phoneField">
+        <span>
+          Mobile number <small>(optional)</small>
+        </span>
+        <input
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          enterKeyHint="next"
+          dir="ltr"
+          onFocus={(e) => {
+            const field = e.currentTarget;
+            setTimeout(() => {
+              if (document.activeElement === field)
+                field.scrollIntoView({ block: "center", behavior: "instant" });
+            }, 300);
+          }}
+          name="phone"
+          placeholder="+91 98765 43210"
+          aria-label="Phone"
+          value={form.phone}
+          onChange={handleChange}
+          maxLength={30}
+        />
+      </label>
       {!quote && (
         <select
           aria-label="Service"

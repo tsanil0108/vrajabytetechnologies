@@ -3,12 +3,21 @@ import { money, services, price, wa, note } from "./pricing";
 import { LeadForm } from "../../components/Contact";
 export default function Quote({ selected, toggle, open }) {
   const chosen = services.filter(([s]) => selected.includes(s));
+  const custom = chosen.some(([, v]) => v === null);
   const sum = (m) =>
-    money(chosen.reduce((a, [, v, f]) => a + (!!f === m ? v : 0), 0));
+    money(chosen.reduce((a, [, v, f]) => a + (!!f === m ? (v ?? 0) : 0), 0));
+  const amount =
+    custom && chosen.length === 1
+      ? "Custom quote"
+      : sum(false) +
+        " once + " +
+        sum(true) +
+        " monthly" +
+        (custom ? " · Video quoted separately" : "");
   const message = [
     "Hello VrajaByte, please quote for:",
     ...chosen.map((s) => s[0] + " — " + price(s)),
-    "Starting estimate: " + sum(false) + " once + " + sum(true) + " monthly.",
+    "Starting estimate: " + amount,
     note,
   ].join("\n");
   return (
@@ -42,7 +51,11 @@ export default function Quote({ selected, toggle, open }) {
         </div>
         <div className="total">
           <div>
-            One-time <strong>{sum(false)}</strong>
+            One-time{" "}
+            <strong>
+              {custom && chosen.length === 1 ? "Custom" : sum(false)}
+            </strong>
+            {custom && chosen.length > 1 && <small> + video quote</small>}
           </div>
           <div>
             Monthly <strong>{sum(true)}</strong>
@@ -69,9 +82,7 @@ export default function Quote({ selected, toggle, open }) {
               {s[0]} — {price(s)}
             </p>
           ))}
-          <strong>
-            {sum(false)} once + {sum(true)} monthly
-          </strong>
+          <strong>{amount}</strong>
           <p>{note}</p>
           <LeadForm
             key={message}

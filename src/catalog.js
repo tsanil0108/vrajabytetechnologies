@@ -1,6 +1,20 @@
 // Each entry connects a service page to its existing quotation option.
 export const catalog = [
   [
+    5,
+    3,
+    "ai-video-production",
+    "AI video production for social ads",
+    "Turn a business story into a vertical video for Instagram Reels, Facebook campaigns or WhatsApp. Watch two AI-generated ads made for moving companies.",
+    "Start with the moment your customer cares about. For a household move, that could be how furniture is protected or how it feels to arrive at a new home. We plan the scenes, agree on a script and edit the film around one clear next step. Share the target language, desired length, brand assets and number of versions for a custom quote.",
+    [
+      "Concept, script and shot list",
+      "AI-generated scenes, pacing and brand graphics",
+      "Vertical video export for social campaigns",
+    ],
+    null,
+  ],
+  [
     0,
     2,
     "website-development",
@@ -247,12 +261,13 @@ export const groups = [
     ],
   ],
   [
-    "Brand & search",
-    "Build a visual identity and help customers find you.",
+    "Brand, video & search",
+    "Reach customers through search, social content and AI-generated video ads.",
     [
       ["Logo design", 1499],
       ["Social media marketing", 7999, true],
       ["SEO", 5999, true],
+      ["AI video production", null],
     ],
   ],
 ];

@@ -1,3 +1,4 @@
+import Films from "../features/portfolio/Films";
 import { catalog, groups, pagePath } from "../catalog.js";
 import { projects, images, urls } from "../data/portfolio";
 import Contact from "../components/Contact";
@@ -43,13 +44,14 @@ export default function ServicePage({ entry }) {
             <h1>{title}</h1>
             <p>{summary}</p>
             <a className="btn" href="#pricing">
-              From {price(chosen)} ↘
+              {chosen[1] === null ? "Custom quote" : "From " + price(chosen)} ↘
             </a>{" "}
             <a className="btn outline" href="#contact">
               Discuss your project ↗
             </a>
           </div>
         </div>
+        {entry[2] === "ai-video-production" && <Films detail />}
         <section className="wrap deep">
           <div>
             <label>HOW WE WORK</label>

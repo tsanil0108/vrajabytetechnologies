@@ -5,6 +5,7 @@ import Quote from "../features/quote/Quote";
 import { wa, services, toggleSelection } from "../features/quote/pricing";
 import { useRef, useState, useEffect } from "react";
 import { Showcase, Story, Packages } from "../Showcase";
+import Films from "../features/portfolio/Films";
 import Ads from "../components/Marketing";
 import Work from "../features/portfolio/Work";
 import { Workflow } from "../features/solutions/Workflow";
@@ -71,10 +72,10 @@ export default function Home() {
           <Brand />
           <nav className={menu ? "active" : ""} onClick={() => setMenu(false)}>
             {[
-              ["Home", "home"],
               ["About us", "about"],
               ["Services", "services"],
               ["Our work", "projects"],
+              ["AI videos", "films"],
               ["Marketing", "marketing"],
               ["Pricing", "pricing"],
 
@@ -168,6 +169,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <Films />
         <Ads />
         <Quote
           selected={selected}

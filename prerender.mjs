@@ -1,3 +1,4 @@
+import { films } from "./src/data/films.js";
 import { build } from "vite";
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import React from "react";
@@ -78,16 +79,20 @@ for (const entry of [null, ...catalog, ...guides]) {
         url,
         provider: { "@id": business["@id"] },
         areaServed: "India",
-        offers: {
-          "@type": "Offer",
-          url: url + "#pricing",
-          name: service + " starting price" + (monthly ? " per month" : ""),
-          priceSpecification: {
-            "@type": "PriceSpecification",
-            minPrice: amount,
-            priceCurrency: "INR",
-          },
-        },
+        offers:
+          amount === null
+            ? undefined
+            : {
+                "@type": "Offer",
+                url: url + "#pricing",
+                name:
+                  service + " starting price" + (monthly ? " per month" : ""),
+                priceSpecification: {
+                  "@type": "PriceSpecification",
+                  minPrice: amount,
+                  priceCurrency: "INR",
+                },
+              },
       },
       {
         "@type": "BreadcrumbList",
@@ -126,6 +131,20 @@ for (const entry of [null, ...catalog, ...guides]) {
           { "@type": "ListItem", position: 2, name, item: url },
         ],
       },
+    );
+  }
+  if (row?.[2] === "ai-video-production") {
+    films.forEach(([title, description, duration], i) =>
+      graph.push({
+        "@type": "VideoObject",
+        name: title,
+        description,
+        thumbnailUrl: origin + "/media/cover" + i + ".webp",
+        contentUrl: origin + "/media/move" + i + ".mp4",
+        duration: "PT" + Number(duration.slice(3)) + "S",
+        uploadDate: "2026-12-19",
+        publisher: { "@id": business["@id"] },
+      }),
     );
   }
   const metadata = `<title>${escape(title)}</title>

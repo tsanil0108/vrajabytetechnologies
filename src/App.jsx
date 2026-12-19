@@ -7,6 +7,7 @@ import "./studio.css";
 import "./motion.css";
 import "./refresh.css";
 import "./styles/workflow.css";
+import "./styles/media.css";
 
 export default function App({ path = globalThis.location?.pathname || "/" }) {
   const guide = guides.find((g) => g.path === path.replace(/\/?$/, "/"));
