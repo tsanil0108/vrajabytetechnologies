@@ -123,6 +123,23 @@ export function Showcase({ projects, images, urls }) {
   return (
     <>
       <div className="hero">
+        <svg
+          className={"skyLines" + (paused ? " still" : "")}
+          viewBox="0 0 1440 720"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          {[0, 1, 2, 3, 4].map((i) => (
+            <g key={i} transform={"translate(0 " + i * 20 + ")"}>
+              <path d="M-50 598 C 510 760 617 508 785 250 S 1210 -36 1510 120" />
+              <path
+                className="pulseLine"
+                style={{ animationDelay: -i * 3 + "s" }}
+                d="M-50 598 C 510 760 617 508 785 250 S 1210 -36 1510 120"
+              />
+            </g>
+          ))}
+        </svg>
         <div className="wrap heroGrid">
           <div className="intro">
             <label className="eyebrow">Websites · Apps · Performance ads</label>
@@ -151,8 +168,8 @@ export function Showcase({ projects, images, urls }) {
               </span>
             </h1>
             <p>
-              We build websites, apps and CRMs that turn Google and Meta ad
-              clicks into <strong>sales conversations.</strong>
+              We build websites and apps, run Google and Meta ads, and give your
+              team a CRM so they know <strong>who to call next.</strong>
             </p>
             <div className="actions">
               <a
@@ -294,17 +311,14 @@ export function Story({ images }) {
           <label>● ABOUT VRAJABYTE</label>
           <div className="story">
             <h2>
-              Software and ads.
-              <br />
-              One team from
-              <br />
-              <em>click to close.</em>
+              What happens
+              <br /> <em>after the click?</em>
             </h2>
             <div>
               <p>
-                From a moving quote to a property visit, we design what happens
-                after someone clicks your ad. Websites, mobile apps and lead
-                management all work together.
+                A family planning a move wants a price. A homebuyer wants a site
+                visit. We design each form around what they need, then put the
+                details in your team’s hands so the first call is useful.
               </p>
               <a href="#process">How we work ↗</a>
             </div>

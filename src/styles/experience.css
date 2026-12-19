@@ -1,0 +1,148 @@
+.skyLines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  fill: none;
+  stroke: #365ada24;
+  mask-image: linear-gradient(110deg, transparent 18%, #000 62%);
+}
+.pulseLine {
+  stroke: #405deb80;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 4 240 48 1400;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skyLines:not(.still) .pulseLine {
+    animation: skyRace 14s linear infinite;
+  }
+  @keyframes skyRace {
+    to {
+      stroke-dashoffset: -1692;
+    }
+  }
+  .detailTop,
+  .show > h2,
+  .show > .wrap > h2 {
+    animation: arrive 0.58s ease-out both;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0.25;
+      transform: translateY(16px);
+    }
+  }
+}
+main > section + section {
+  margin-block-start: clamp(20px, 3vw, 42px);
+}
+main > section.night,
+main > section#services,
+main > section#pricing {
+  border-radius: clamp(20px, 3vw, 48px);
+}
+main > section#services {
+  background: linear-gradient(125deg, #f3f7ff, #f0edff);
+}
+main > section#projects {
+  background: white;
+}
+main > section.webPlans {
+  border-top: 1px solid #dce4f5;
+}
+.privacyBar {
+  background: #081933;
+  color: white;
+  font-size: 13px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 20px 12px 28px;
+}
+.privacyBar button,
+.learnCookies {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.privacyBar button:hover {
+  color: #b9dbff;
+}
+.privacyBox {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  width: min(405px, calc(100% - 32px));
+  max-height: 75dvh;
+  overflow: auto;
+  z-index: 1100;
+  padding: 21px;
+  background: white;
+  color: #081933;
+  box-shadow: 0 12px 60px #0d285c33;
+  border: 1px solid #d8e3fa;
+  border-radius: 22px;
+}
+.privacyBox strong {
+  font-size: 18px;
+  letter-spacing: -0.5px;
+}
+.privacyBox p {
+  font-size: 14px;
+  line-height: 1.48;
+  margin: 7px 0 14px;
+  color: #3d506c;
+}
+.learnCookies {
+  color: var(--blue);
+}
+.privacyActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.privacyActions button {
+  background: #edf3ff;
+  border: 1px solid #c6d7ff;
+  color: #133ea6;
+  border-radius: 13px;
+  min-height: 44px;
+  padding: 6px;
+  font-size: 14px;
+}
+.privacyActions button:hover {
+  background: #143fa9;
+  color: white;
+}
+body:has(dialog[open]) .privacyBox {
+  display: none;
+}
+.altRequest {
+  flex-wrap: wrap;
+}
+.downloadQuote {
+  color: #164ac6;
+  min-height: 42px;
+}
+@media (max-width: 480px) {
+  .privacyBox {
+    padding: 15px;
+    bottom: 10px;
+  }
+  .privacyActions button {
+    font-size: 13px;
+  }
+  .privacyBar {
+    gap: 10px;
+  }
+}
+@media print {
+  .privacyBox,
+  .privacyBar {
+    display: none;
+  }
+}

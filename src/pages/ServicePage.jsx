@@ -1,10 +1,11 @@
+import { useEstimate } from "../data/preferences";
 import Films from "../features/portfolio/Films";
 import { catalog, groups, pagePath } from "../catalog.js";
 import { projects, images, urls } from "../data/portfolio";
 import Contact from "../components/Contact";
 import Quote from "../features/quote/Quote";
 import { wa, services, toggleSelection } from "../features/quote/pricing";
-import { useState, useRef } from "react";
+import { useRef } from "react";
 import { price } from "../features/quote/pricing";
 import { Artwork } from "../Showcase";
 import { GuideLinks } from "../features/solutions/Workflow";
@@ -12,7 +13,7 @@ export default function ServicePage({ entry }) {
   const [group, item, , title, summary, example, features, work] = entry;
   const quote = useRef(null);
   const chosen = groups[group][2][item];
-  const [selected, set] = useState([chosen[0]]);
+  const [selected, set] = useEstimate([chosen[0]]);
   const project = projects[work];
   const shot = images["./assets/work" + work + ".webp"];
   return (

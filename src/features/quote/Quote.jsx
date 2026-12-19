@@ -1,3 +1,4 @@
+import Export from "./Export";
 import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import { groups } from "../../catalog";
 import { money, services, price, wa, note } from "./pricing";
@@ -22,10 +23,27 @@ function estimate(names) {
 
 function Request({ names, reset }) {
   const dialog = useRef(null);
+  const [client, setClient] = useState("");
+  const [issued, issue] = useState(newReference);
+  function newReference() {
+    const date = new Date().toLocaleDateString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+    const id = crypto
+      .getRandomValues(new Uint32Array(1))[0]
+      .toString(16)
+      .padStart(8, "0")
+      .toUpperCase();
+    return { date, ref: "VBT-" + date.slice(-4) + "-" + id };
+  }
   const [choice, choose] = useState(groups[0][2][1][0]);
   const { items, amount } = estimate(names.length ? names : [choice]);
   const title = items.map(([name]) => name).join(", ");
   const message = [
+    issued.ref,
     "Please quote for:",
     ...items.map((item) => item[0] + " — " + price(item)),
     "Starting estimate: " + amount,
@@ -43,7 +61,7 @@ function Request({ names, reset }) {
     >
       <div className="requestHead">
         <div>
-          <small>VRAJABYTE TECHNOLOGIES</small>
+          <small>{issued.ref}</small>
           <h3 id="requestTitle">Request a quote</h3>
         </div>
         <button
@@ -60,7 +78,10 @@ function Request({ names, reset }) {
             className="quoteChoice"
             aria-label="Choose service"
             value={choice}
-            onChange={(event) => choose(event.target.value)}
+            onChange={(event) => {
+              choose(event.target.value);
+              issue(newReference());
+            }}
           >
             {groups.map(([group, , rows]) => (
               <optgroup label={group} key={group}>
@@ -82,8 +103,14 @@ function Request({ names, reset }) {
           ))}
           {items.length > 1 && <p>{amount}</p>}
         </div>
-        <LeadForm quote={{ title, details: message }} />
-        <p className="fineprint">{note}</p>
+        <LeadForm
+          onClientChange={setClient}
+          quote={{ title, details: message }}
+        />
+        <p className="fineprint">
+          {note} Add your name above to personalise the PDF. Downloading it
+          won’t send an enquiry.
+        </p>
         <div className="altRequest">
           <a
             href={wa + "?text=" + encodeURIComponent(message)}
@@ -92,7 +119,7 @@ function Request({ names, reset }) {
           >
             WhatsApp ↗
           </a>
-          <button onClick={() => window.print()}>Print / Save PDF ↓</button>
+          <Export data={{ ...issued, client, items }} />
         </div>
       </div>
     </dialog>

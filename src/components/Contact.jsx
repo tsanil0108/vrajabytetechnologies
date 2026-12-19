@@ -11,6 +11,10 @@ export default function Contact({ services, initialService }) {
           <label>● CONTACT</label>
           <h2>Let’s talk.</h2>
           <p>
+            What would you like to make easier for your customers? Tell us how
+            it works today and where they get stuck.
+          </p>
+          <p>
             <a href="tel:+917304603314">+91 73046 03314</a>
             <br />
             <a href="mailto:vrajabytetechnologies@gmail.com">
@@ -27,7 +31,12 @@ export default function Contact({ services, initialService }) {
   );
 }
 
-export function LeadForm({ services, quote, initialService = "" }) {
+export function LeadForm({
+  services,
+  quote,
+  onClientChange,
+  initialService = "",
+}) {
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -43,6 +52,7 @@ export function LeadForm({ services, quote, initialService = "" }) {
     setSubmitted(false);
     setError("");
     const { name, value } = e.currentTarget;
+    if (name === "name") onClientChange?.(value);
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 

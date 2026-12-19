@@ -1,3 +1,4 @@
+import { useEstimate } from "../data/preferences";
 import { catalog, groups, pagePath } from "../catalog.js";
 import { projects, images, urls } from "../data/portfolio";
 import Contact from "../components/Contact";
@@ -26,7 +27,7 @@ function Brand() {
 
 export default function Home() {
   const [menu, setMenu] = useState(false),
-    [selected, set] = useState([]);
+    [selected, set] = useEstimate([]);
   const scope = useRef(null);
   const quote = useRef(null);
   const open = (name) => quote.current.open(name);
@@ -196,13 +197,16 @@ export default function Home() {
                 <em>answered.</em>
               </h2>
               <p>
-                We work with movers, property developers, solar businesses and
-                service teams. We map how enquiries reach your team before we
-                design the website or software behind them.
+                You can check prices and download an estimate before you get in
+                touch. Here’s what happens when you’re ready to talk.
               </p>
             </div>
             <div>
               {[
+                [
+                  "Can I share the estimate with my team?",
+                  "Yes. Pick your services under Pricing, open the quote and choose Download PDF. Add your name first if you’d like it on the document. You don’t need to submit the form.",
+                ],
                 [
                   "How does a project start?",
                   "We review your brief, agree on deliverables and timing, then share a written quote before development.",
