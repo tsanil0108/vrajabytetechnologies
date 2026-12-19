@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import logo from "./assets/anil.png";
-import stack from "./assets/stack.svg";
+import { Showcase, Story, Packages } from "./Showcase";
 import urls from "./urls.json";
 import Contact, { LeadForm } from "./components/Contact";
 import "./studio.css";
+import "./motion.css";
 
 const images = import.meta.glob("./assets/work*.webp", {
   eager: true,
@@ -102,8 +103,10 @@ function Work() {
   return (
     <section id="projects">
       <div className="wrap">
-        <label>02 / PORTFOLIO</label>
-        <h2>Selected work.</h2>
+        <label>● PORTFOLIO</label>
+        <h2>
+          Selected <em>work.</em>
+        </h2>
         <div className="tabs">
           {["All work", "Websites", "CRM & SaaS", "Mobile apps"].map((f) => (
             <button key={f} aria-pressed={f === filter} onClick={() => set(f)}>
@@ -184,7 +187,7 @@ function Ads() {
     <section id="marketing">
       <div className="wrap split">
         <div>
-          <label>03 / PERFORMANCE MARKETING</label>
+          <label>● PERFORMANCE MARKETING</label>
           <h2>
             From ad click
             <br />
@@ -250,8 +253,10 @@ function Quote({ selected, toggle, open }) {
   return (
     <section id="pricing">
       <div className="wrap">
-        <label>04 / PRICING</label>
-        <h2>Build your estimate.</h2>
+        <label>● PRICING</label>
+        <h2>
+          Build your <em>estimate.</em>
+        </h2>
         <p>Choose one or more services. {note}</p>
         <div className="grid">
           {groups.map(([title, , items], i) => (
@@ -343,7 +348,21 @@ export default function App() {
     scope.current
       .querySelectorAll("section")
       .forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const root = scope.current;
+    const onScroll = () =>
+      root.style.setProperty(
+        "--progress",
+        String(
+          window.scrollY /
+            Math.max(1, document.documentElement.scrollHeight - innerHeight),
+        ),
+      );
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
   function toggle(s) {
     set((old) =>
@@ -369,11 +388,13 @@ export default function App() {
           <Brand />
           <nav className={menu ? "active" : ""} onClick={() => setMenu(false)}>
             {[
+              ["Home", "home"],
+              ["About us", "about"],
               ["Services", "services"],
               ["Our work", "projects"],
               ["Marketing", "marketing"],
               ["Pricing", "pricing"],
-              ["About", "about"],
+
               ["Contact", "contact"],
             ].map(([n, id]) => (
               <a key={id} href={"#" + id}>
@@ -382,7 +403,7 @@ export default function App() {
             ))}
           </nav>
           <a className="btn" href="#pricing" onClick={() => setMenu(false)}>
-            Get a quote ↗
+            Get a quote
           </a>
           <button
             className="menu"
@@ -395,56 +416,22 @@ export default function App() {
         </div>
       </header>
       <main>
-        <div className="hero">
-          <div className="wrap heroGrid">
-            <div className="intro">
-              <label>
-                <i /> SOFTWARE & DIGITAL MARKETING
-              </label>
-              <h1>
-                Build smarter.
-                <br />
-                <em>Grow faster.</em>
-              </h1>
-              <p>
-                We build websites, apps and custom software, then bring
-                customers to your business with Google and Meta ads.
-              </p>
-              <div className="actions">
-                <a className="btn" href="#contact">
-                  Start a project ↗
-                </a>
-                <a className="btn outline" href="#projects">
-                  Explore our work ↓
-                </a>
-              </div>
-            </div>
-            <div className="art" aria-hidden="true">
-              <img src={stack} alt="" />
-              <span className="chip c1">
-                <b>⌘</b> Development
-              </span>
-              <span className="chip c2">
-                <b>↗</b> Marketing
-              </span>
-              <span className="chip c3">
-                <b>✦</b> AI automation
-              </span>
-            </div>
-          </div>
-        </div>
-        <div className="clients wrap">
-          <small>SELECTED CLIENTS</small>
-          <strong>Hello Packers</strong>
-          <strong>Elegance Heights</strong>
-          <strong>APM Relocation</strong>
-          <strong>JIMKEY</strong>
-          <strong>HERGA’S</strong>
-        </div>
+        <Showcase projects={projects} images={images} urls={urls} />
+        <Story images={images} />
+        <Packages
+          select={(name) =>
+            set((old) => [
+              ...old.filter((s) => !groups[0][2].some(([n]) => s === n)),
+              name,
+            ])
+          }
+        />
         <section id="services">
           <div className="wrap">
-            <label>01 / SERVICES</label>
-            <h2>What we do.</h2>
+            <label>● SERVICES</label>
+            <h2>
+              What we <em>do.</em>
+            </h2>
             <div className="grid">
               {groups.map(([name, desc], i) => (
                 <article key={name} className="card">
@@ -458,20 +445,42 @@ export default function App() {
           </div>
         </section>
         <Work />
+        <section className="night" id="industries">
+          <div className="wrap">
+            <label>● INDUSTRIES</label>
+            <h2>
+              Built for <em>your business.</em>
+            </h2>
+            <div className="sectors">
+              {[
+                ["Logistics", 0],
+                ["Real estate", 2],
+                ["Solar energy", 7],
+                ["Education", 1],
+                ["Insurance", 5],
+                ["Creator marketing", 4],
+              ].map(([n, i]) => (
+                <a key={i} href={urls[i]} target="_blank" rel="noreferrer">
+                  {n} ↗
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
         <Ads />
         <Quote
           selected={selected}
           toggle={toggle}
           open={() => document.querySelector("#estimate").showModal()}
         />
-        <section id="about">
+        <section id="faq">
           <div className="wrap split">
             <div>
-              <label>05 / ABOUT VRAJABYTE</label>
+              <label>● FAQ</label>
               <h2>
-                One team for
+                Questions,
                 <br />
-                build and growth.
+                <em>answered.</em>
               </h2>
               <p>
                 We work with movers, property developers, solar businesses and
@@ -510,6 +519,9 @@ export default function App() {
       </main>
       <footer className="wrap bar">
         <Brand />
+        <a href="#faq">FAQs</a>
+        <a href="#industries">Industries</a>
+        <a href="#pricing">Pricing</a>
         <a href="https://www.instagram.com/vrajabyte_technologies/">
           Instagram ↗
         </a>

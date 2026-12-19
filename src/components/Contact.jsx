@@ -8,7 +8,7 @@ export default function Contact({ services }) {
     <section id="contact">
       <div className="wrap split">
         <div>
-          <label>06 / CONTACT</label>
+          <label>● CONTACT</label>
           <h2>Let’s talk.</h2>
           <p>
             <a href="tel:+917304603314">+91 73046 03314</a>
@@ -130,6 +130,7 @@ export function LeadForm({ services, quote }) {
           {services.map(([s]) => (
             <option key={s}>{s}</option>
           ))}
+          <option>Free website audit</option>
           <option>Custom project</option>
         </select>
       )}
