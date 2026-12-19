@@ -1,57 +1,104 @@
-import '../styles/Whyprocess.css';
-import SectionSlider from './Sectionslider';
-
-const SLIDER_IMAGES = [
-  'https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=1600&q=80',
-  'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=1600&q=80',
-  'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1600&q=80',
-  'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1600&q=80',
-  'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1600&q=80',
-  'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&q=80',
-  'https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=1600&q=80',
+import { useState, useEffect } from "react";
+const phases = [
+  [
+    "Discover",
+    "What should a visitor do?",
+    "We map how a customer finds you, what they need to know and when your team should follow up.",
+    "A project brief with a clear customer journey",
+    ["Search ad", "Service page", "Enquiry"],
+  ],
+  [
+    "Scope",
+    "Choose the right features.",
+    "We separate launch essentials from later additions and agree on the cost of each part before development.",
+    "An itemised quote and delivery plan",
+    ["Core pages", "Integrations", "Milestones"],
+  ],
+  [
+    "Build",
+    "Try it before launch.",
+    "We share a working preview. You can check the copy, try a booking and test the enquiry flow on your phone.",
+    "A review link and a list of changes",
+    ["Interface", "Mobile checks", "Your review"],
+  ],
+  [
+    "Launch",
+    "Go live and check the details.",
+    "We publish the approved version, check the public pages and confirm where calls and form enquiries go.",
+    "A live website and handover notes",
+    ["Publish", "Verify forms", "Handover"],
+  ],
 ];
-
-const STEPS = [
-  { icon: '💬', title: 'Requirement\nDiscussion', desc: 'Understand your goals, target audience, and technical needs.',               number: '01' },
-  { icon: '🎨', title: 'UI/UX\nDesign',           desc: 'Wireframes, prototypes, and pixel-perfect Figma designs.',                   number: '02' },
-  { icon: '💻', title: 'Development',              desc: 'Clean, scalable code with modern frameworks and best practices.',            number: '03' },
-  { icon: '🧪', title: 'Testing',                  desc: 'Rigorous QA, performance, and cross-device compatibility testing.',          number: '04' },
-  { icon: '🚀', title: 'Deployment',               desc: 'Seamless production launch with monitoring and post-deploy support.',        number: '05' },
-];
-
 export default function Process() {
+  const [step, set] = useState(0);
+  const [playing, play] = useState(
+    () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [name, title, desc, output, list] = phases[step];
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setTimeout(() => set((step + 1) % 4), 7000);
+    return () => clearTimeout(timer);
+  }, [step, playing]);
+  function pick(i) {
+    play(false);
+    set(i);
+  }
   return (
-    <section className="process section" id="process">
-      <SectionSlider images={SLIDER_IMAGES} interval={5500} />
-
-      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-        <div className="process-header">
-          <div className="section-tag">✦ Our Process</div>
-          <h2 className="section-title">
-            How We <span>Build</span>
-          </h2>
-          <p className="section-subtitle">
-            A proven 5-step process that ensures on-time delivery, transparent
-            communication, and exceptional results.
-          </p>
-        </div>
-
-        <div className="timeline">
-          <div className="timeline-progress" />
-          {STEPS.map((step) => (
-            <div className="timeline-step" key={step.number}>
-              <div className="timeline-node">
-                {step.icon}
-                <div className="timeline-node-number">{step.number}</div>
-              </div>
-              <div className="timeline-title">
-                {step.title.split('\n').map((line, i, arr) => (
-                  <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
-                ))}
-              </div>
-              <div className="timeline-desc">{step.desc}</div>
-            </div>
+    <section className="wrap journey" id="process">
+      <label>● OUR PROCESS</label>
+      <h2>
+        From first call <em>to launch.</em>
+      </h2>
+      <div className="journeyPanel">
+        <div className="journeySteps">
+          {phases.map(([s], i) => (
+            <button key={s} aria-pressed={i === step} onClick={() => pick(i)}>
+              <small>0{i + 1}</small>
+              {s}
+              <span>↗</span>
+            </button>
           ))}
+        </div>
+        <div key={step} className="journeyCopy">
+          <small>STEP 0{step + 1} / 04</small>
+          <h3>{title}</h3>
+          <p>{desc}</p>
+          <strong>You get</strong>
+          <div>{output}</div>
+        </div>
+        <div className={"journeyArt theme" + step}>
+          <div className="journeyCaption">
+            <small>{name.toUpperCase()}</small>
+            <button onClick={() => play(!playing)}>
+              {playing ? "Ⅱ Pause" : "▶ Play"}
+            </button>
+          </div>
+          <div className="journeyTiles" key={step}>
+            {list.map((s, i) => (
+              <div key={s}>
+                <b>{["◎", "✳", "✓"][i]}</b>
+                {s}
+              </div>
+            ))}
+          </div>
+          <div className="journeyProgress">
+            <span
+              key={step}
+              style={{ animationPlayState: playing ? "running" : "paused" }}
+            />
+          </div>
+          <div className="journeyNav">
+            <button
+              onClick={() => pick((step + 3) % 4)}
+              aria-label="Previous step"
+            >
+              ←
+            </button>
+            <button onClick={() => pick((step + 1) % 4)} aria-label="Next step">
+              →
+            </button>
+          </div>
         </div>
       </div>
     </section>

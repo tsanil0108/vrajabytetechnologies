@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { catalog, origin, pagePath } from "../src/catalog.js";
+import { catalog, groups, origin, pagePath } from "../src/catalog.js";
 import { guides } from "../src/data/guides.js";
 const read = (path) => readFile(path, "utf8");
 const urls = JSON.parse(await read("src/urls.json"));
@@ -11,6 +11,19 @@ const xml = await read("dist/sitemap.xml");
 const titles = new Set();
 for (const path of pages) {
   const page = await read("dist" + path + "index.html");
+  if (!path.startsWith("/guides/")) {
+    const count = groups.flatMap((group) => group[2]).length;
+    assert.equal(
+      (page.match(/class="rate"/g) || []).length,
+      count,
+      "Missing price on " + path,
+    );
+    assert.equal(
+      (page.match(/class="addRate"/g) || []).length,
+      count,
+      "Missing estimate action on " + path,
+    );
+  }
   assert.ok(xml.includes("<loc>" + origin + path + "</loc>"));
   assert.ok(page.includes('rel="canonical" href="' + origin + path + '"'));
   assert.equal((page.match(/<h1[ >]/g) || []).length, 1);

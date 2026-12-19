@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { projects, images, urls } from "../../data/portfolio";
 import { Artwork } from "../../Showcase";
 function Tracking() {
@@ -30,7 +30,63 @@ function Tracking() {
   );
 }
 
-export default function Work() {
+function Preview({ id, close, open }) {
+  const ref = useRef(null);
+  const [name, desc] = projects[id];
+  const shot = images["./assets/work" + id + ".webp"];
+  const service = shot
+    ? "Business website"
+    : id === 6
+      ? "CRM development"
+      : "Custom software";
+  useEffect(() => {
+    ref.current.showModal();
+  }, []);
+  return (
+    <dialog ref={ref} className="workPreview" aria-label={name} onClose={close}>
+      <button
+        aria-label="Close preview"
+        className="closePreview"
+        onClick={() => ref.current.close()}
+      >
+        ×
+      </button>
+      <div className="screen">
+        {shot ? (
+          <img alt={name + " preview"} src={shot} />
+        ) : (
+          <Artwork id={id} name={name} />
+        )}
+      </div>
+      <div className="previewCopy">
+        <small>{shot ? "WEBSITE" : "SOFTWARE · CONCEPT ILLUSTRATION"}</small>
+        <h3>{name}</h3>
+        <p>{desc}</p>
+        <div className="actions">
+          <a
+            className="btn outline"
+            href={urls[id]}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Visit site ↗
+          </a>
+          <button
+            className="btn"
+            onClick={() => {
+              ref.current.close();
+              open(service);
+            }}
+          >
+            Get a similar project ↗
+          </button>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+export default function Work({ open }) {
+  const [focus, show] = useState(null);
   const [filter, set] = useState("All work");
   return (
     <section id="projects">
@@ -46,7 +102,10 @@ export default function Work() {
             </button>
           ))}
         </div>
-        <div className="grid">
+        {focus !== null && (
+          <Preview id={focus} close={() => show(null)} open={open} />
+        )}
+        <div className="grid workGrid">
           {[0, 2, 7, 6, 4, 1, 5, 3, 8, 9].map((i) => {
             const img = images["./assets/work" + i + ".webp"],
               [name, desc] = projects[i];
@@ -65,29 +124,35 @@ export default function Work() {
                 </article>
               );
             return (
-              <a
-                className="project"
-                key={i}
-                href={urls[i]}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <div className="screen">
-                  {img ? (
-                    <img
-                      loading="lazy"
-                      src={img}
-                      alt={name + " website preview"}
-                    />
-                  ) : (
-                    <Artwork id={i} name={name} />
-                  )}
-                </div>
-                <h3>
-                  {name} <span>↗</span>
-                </h3>
+              <article className="project liveProject" key={i}>
+                <button
+                  className="inspect"
+                  aria-label={"Preview " + name}
+                  onClick={() => show(i)}
+                >
+                  <div className="screen">
+                    {img ? (
+                      <img
+                        loading="lazy"
+                        src={img}
+                        alt={name + " website preview"}
+                      />
+                    ) : (
+                      <Artwork id={i} name={name} />
+                    )}
+                  </div>
+                  <span className="workPill">
+                    {img ? "Website" : "Software concept"}
+                  </span>
+                  <span className="zoomWork">⤢ Preview</span>
+                </button>
+                <a href={urls[i]} target="_blank" rel="noreferrer">
+                  <h3>
+                    {name} <span>↗</span>
+                  </h3>
+                </a>
                 <p>{desc}</p>
-              </a>
+              </article>
             );
           })}
         </div>
@@ -100,7 +165,12 @@ export default function Work() {
                 Plan a move, compare quotes and track the truck from pickup to
                 delivery.
               </p>
-              <a href="#contact">Discuss an app ↗</a>
+              <button
+                className="btn outline"
+                onClick={() => open("Android app")}
+              >
+                Discuss an app ↗
+              </button>
             </div>
             <div className="phone">
               <strong>◈ Hello Packers</strong>

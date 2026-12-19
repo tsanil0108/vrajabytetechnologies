@@ -248,31 +248,8 @@ export function Story({ images }) {
   const [play, setPlay] = useState(
     () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
-  const [step, set] = useState(0);
-  const [auto, cycle] = useState(
-    () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-  useEffect(() => {
-    if (!auto) return;
-    const id = setInterval(() => set((s) => (s + 1) % 4), 4600);
-    return () => clearInterval(id);
-  }, [auto]);
-  function pick(i) {
-    cycle(false);
-    set(i);
-  }
-
   const [expanded, expand] = useState(false);
   const dialog = useRef(null);
-  const steps = [
-    ["Plan", "We map your audience, goals and current enquiry process."],
-    ["Scope", "Choose a package or get a written quote for custom features."],
-    ["Build", "Review the screens and test the full enquiry flow with us."],
-    [
-      "Launch",
-      "We publish the work and review what brings in qualified leads.",
-    ],
-  ];
   const reel = (
     <div className={"reel " + (play ? "playing" : "")}>
       <div className="slides">
@@ -351,98 +328,6 @@ export function Story({ images }) {
           </div>
         </div>
       </section>
-      <section className="wrap process" id="process">
-        <button className="cycle" onClick={() => cycle(!auto)}>
-          {auto ? "Ⅱ Pause" : "▶ Play"}
-        </button>
-        <label>● OUR PROCESS</label>
-        <h2>
-          From first call <em>to launch.</em>
-        </h2>
-        <div className={auto ? "stages cycling" : "stages"}>
-          {steps.map(([s], i) => (
-            <button key={s} aria-pressed={step === i} onClick={() => pick(i)}>
-              0{i + 1} {s}
-            </button>
-          ))}
-        </div>
-        <div className="explain" key={step}>
-          <b>0{step + 1}</b>
-          <p>{steps[step][1]}</p>
-          <button onClick={() => pick((step + 1) % 4)} aria-label="Next step">
-            →
-          </button>
-        </div>
-      </section>
     </>
-  );
-}
-export function Packages({ select }) {
-  const [active, set] = useState(1);
-  const options = [
-    ["Landing page", "One focused page for a campaign or offer."],
-    ["Basic website", "Introduce your business, services and contact details."],
-    ["Business website", "Show your services, projects and enquiry forms."],
-    [
-      "Custom website",
-      "Plan tailored workflows, integrations and interactive features.",
-    ],
-  ];
-  return (
-    <div className="wrap packages">
-      <label>● WEBSITE PACKAGES</label>
-      <h2>
-        Pick your starting point.
-        <br />
-        <em>Make it yours.</em>
-      </h2>
-      <div className="packagesList">
-        {options.map(([name, desc], i) => (
-          <article key={name} className={active === i ? "chosen" : ""}>
-            <button onClick={() => set(i)} aria-expanded={active === i}>
-              <small>0{i + 1} / 04</small>
-              <strong>{name}</strong>₹{["3,999", "4,999", "9,999", "19,999"][i]}
-              +
-            </button>
-            {active === i && (
-              <div>
-                <p>{desc}</p>
-                <a href="#pricing" className="btn" onClick={() => select(name)}>
-                  Build my quote →
-                </a>
-              </div>
-            )}
-          </article>
-        ))}
-      </div>
-      <div className="commerce">
-        <div>
-          <label>● E-COMMERCE</label>
-          <h2>
-            Your online store,
-            <br />
-            <em>ready for orders.</em>
-          </h2>
-          <p>Product pages, a shopping cart and checkout.</p>
-          <h3>From ₹24,999</h3>
-          <a
-            href="#pricing"
-            className="btn"
-            onClick={() => select("E-commerce website")}
-          >
-            Plan my store ↗
-          </a>
-        </div>
-        <div className="shop" aria-hidden="true">
-          <div className="item">
-            <div>✳</div>New collection ＋
-          </div>
-          <strong>✓ Payment received</strong>
-          <div className="sales">
-            Orders this week<div>▂ ▅ ▃ ▆ ▇</div>
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }

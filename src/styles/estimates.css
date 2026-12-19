@@ -1,0 +1,855 @@
+/* Process and package comparison */
+.journeyPanel,
+.planGrid,
+.priceLayout {
+  display: grid;
+  align-items: stretch;
+  gap: 22px;
+}
+.journeyPanel {
+  grid-template-columns: 1fr 1.45fr 1.1fr;
+  align-items: center;
+  background: #101930;
+  color: white;
+  padding: 32px;
+  border-radius: 34px;
+  gap: 4%;
+}
+.journeySteps,
+.planList {
+  display: grid;
+  gap: 9px;
+}
+.journeySteps button,
+.planName,
+.planRate,
+.journeyCaption,
+.journeyTiles div,
+.receiptHead,
+.demo button,
+.sums button,
+.requestHead,
+.requestBill > div,
+.altRequest,
+.rate,
+.priceTools,
+.priceGroup h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.journeySteps button {
+  border-radius: 16px;
+  color: #ced7ef;
+  text-align: left;
+  padding: 22px 16px;
+  border: 1px solid #ffffff22;
+  font-size: 17px;
+}
+.journeySteps button small,
+.planName small {
+  font-size: 12px;
+  opacity: 0.72;
+}
+.journeySteps button span {
+  margin-left: auto;
+  opacity: 0.45;
+}
+.journeySteps button[aria-pressed="true"] {
+  background: #c1f879;
+  color: #101930;
+}
+.journeyCopy,
+.planDetail,
+.workPreview[open],
+#estimate[open] {
+  animation: appear 0.45s both;
+}
+.journeyCopy h3,
+.planDetail h3 {
+  font-size: clamp(32px, 3vw, 44px);
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+.journeyCopy p {
+  color: #cdd6e8;
+}
+.journeyCopy strong {
+  display: block;
+  color: #baf592;
+  margin-bottom: 6px;
+}
+.journeyCopy > div {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.journeyArt,
+.planDetail {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  color: #0f1a34;
+  background: var(--paper);
+}
+.theme0 {
+  --paper: #bfcbff;
+}
+.theme1 {
+  --paper: #b6f5d6;
+}
+.theme2 {
+  --paper: #ffcdab;
+}
+.theme3 {
+  --paper: #d8c9ff;
+}
+.theme4 {
+  --paper: #d9fd8a;
+}
+.journeyArt {
+  padding: 20px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.journeyArt:before,
+.planDetail:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#10193035 1px, transparent 1.2px) 0 0/13px 13px;
+  mask-image: linear-gradient(110deg, transparent 30%, #000);
+  z-index: -1;
+}
+.journeyCaption,
+.journeyCopy small,
+.planDetail small,
+.receiptHead small,
+.requestHead small {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.25px;
+}
+.journeyCaption button {
+  background: #ffffffba;
+  font-size: 12px;
+  border-radius: 40px;
+  padding: 9px 13px;
+}
+.journeyTiles {
+  padding: 23px 0;
+  width: 86%;
+  margin: auto;
+}
+.journeyTiles div {
+  justify-content: flex-start;
+  gap: 12px;
+  background: white;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 9px 20px #1415341c;
+  animation: tilePop 0.6s backwards;
+}
+.journeyTiles div:nth-child(1) {
+  transform: rotate(-5deg) translateX(-6%);
+}
+.journeyTiles div:nth-child(2) {
+  transform: rotate(4deg) translateX(7%);
+  position: relative;
+  z-index: 1;
+  animation-delay: 0.2s;
+  background: #162344;
+  color: white;
+}
+.journeyTiles div:nth-child(3) {
+  transform: rotate(-3deg);
+  animation-delay: 0.4s;
+}
+.journeyTiles b {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: #121a30;
+}
+@keyframes tilePop {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+    scale: 0.85;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+    scale: 1;
+  }
+}
+.journeyProgress {
+  height: 3px;
+  background: #10193022;
+}
+.journeyProgress span {
+  display: block;
+  height: 100%;
+  background: #101930;
+  transform-origin: left;
+  animation: load 7s linear both;
+}
+.journeyNav {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  justify-content: flex-end;
+}
+.journeyNav button,
+.closePreview,
+#estimate .close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  color: #101930;
+  font-size: 22px;
+  flex: none;
+}
+.webPlans {
+  padding-top: 24px;
+}
+.webPlans h2,
+#pricing h2 {
+  margin-bottom: 14px;
+}
+.planGrid {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 32px;
+}
+.planList > div {
+  border: 1px solid #e1e6f2;
+  border-radius: 18px;
+  display: flex;
+  align-items: stretch;
+  background: #f8f9ff;
+}
+.planList > div.current {
+  color: white;
+  background: #101930;
+}
+.planName {
+  justify-content: flex-start;
+  flex: 1;
+  text-align: left;
+  font-size: 18px;
+  padding: 20px;
+  letter-spacing: -0.4px;
+}
+.planRate {
+  padding: 16px 20px;
+  font-size: 18px;
+  color: #2449e9;
+  white-space: nowrap;
+}
+.current .planRate,
+.current .planName:hover {
+  color: #bbf892;
+}
+.planRate:hover,
+.rate:hover strong,
+.basket button:last-child:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.planDetail {
+  padding: 38px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.planDetail p {
+  color: #243655;
+  margin-bottom: 14px;
+}
+.planDetail ul {
+  padding: 0;
+  list-style: none;
+  line-height: 2;
+  margin: 0 0 24px;
+  font-weight: 600;
+}
+.planDetail .btn {
+  margin-top: auto;
+}
+.fineprint {
+  font-size: 13px;
+  line-height: 1.55;
+}
+#home #projects {
+  background: #f3f6fd;
+}
+.workGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+.workGrid .project {
+  padding: 13px;
+  background: white;
+  border: 1px solid #e2e8f4;
+  border-radius: 24px;
+  overflow: hidden;
+  min-width: 0;
+}
+.workGrid .project h3,
+.workGrid .project p {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+.workGrid .project p {
+  margin-bottom: 12px;
+}
+.workGrid .showcaseOnly h3 {
+  margin-bottom: 14px;
+}
+.inspect {
+  display: block;
+  width: 100%;
+  text-align: left;
+  position: relative;
+}
+.inspect .screen,
+.workPreview .screen {
+  border-radius: 14px;
+}
+.inspect .workPill,
+.inspect .zoomWork {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  float: none;
+  padding: 9px 14px;
+  background: #111932e8;
+  color: #fff;
+  font-size: 12px;
+  border-radius: 32px;
+  box-shadow: 0 5px 20px #07112620;
+}
+.inspect .zoomWork {
+  right: 14px;
+  left: auto;
+  background: #d6ff90;
+  color: #0c1831;
+  transition: 0.3s;
+}
+.inspect:hover .zoomWork {
+  transform: translateY(-5px);
+}
+.workPreview {
+  width: min(780px, 94%);
+  padding: 12px;
+  border: 0;
+  position: fixed;
+}
+.closePreview {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  z-index: 2;
+  box-shadow: 0 4px 20px #0002;
+}
+.previewCopy {
+  padding: 22px;
+}
+.previewCopy h3 {
+  margin-top: 8px;
+  font-size: 30px;
+}
+.previewCopy small {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.workPreview .outline,
+#projects .app .outline {
+  border: 1px solid #cddafa;
+}
+#home #pricing {
+  background: #f4f6fc;
+}
+.priceLayout {
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+  align-items: start;
+}
+.priceTools input {
+  background: white;
+  border-color: #d9dfed;
+  color: #101930;
+  max-width: 48%;
+  border-radius: 14px;
+  font-size: 16px;
+  padding: 12px 14px;
+}
+.priceTools > div {
+  display: flex;
+  gap: 5px;
+}
+.priceTools button {
+  padding: 11px 14px;
+  border-radius: 30px;
+  font-size: 14px;
+}
+.priceTools button[aria-pressed="true"] {
+  color: white;
+  background: #101930;
+}
+.priceGroup {
+  margin-top: 16px;
+  border: 1px solid #e1e6f3;
+  padding: 18px 22px 8px;
+  border-radius: 20px;
+  background: white;
+}
+.priceGroup h3 {
+  justify-content: flex-start;
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+.priceGroup h3 small {
+  font-size: 12px;
+  padding: 7px;
+  border-radius: 8px;
+  background: #e9edff;
+  color: #2449e9;
+  letter-spacing: 0;
+}
+.rateRow {
+  border-top: 1px solid #e7ebf4;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.rate {
+  width: 100%;
+  text-align: left;
+  padding: 17px 0;
+  font-size: 15px;
+}
+.rate strong {
+  color: #2449e9;
+  white-space: nowrap;
+}
+.rate i {
+  font: inherit;
+  background: none;
+  box-shadow: none;
+  margin: 0;
+  display: inline;
+}
+.addRate {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  font-size: 18px;
+  border-radius: 50%;
+  background: #f1f4fc;
+}
+.picked .addRate {
+  background: #c1f879;
+  color: #111932;
+}
+.receipt {
+  position: sticky;
+  top: 120px;
+  background:
+    radial-gradient(ellipse at top right, #2c467a, transparent 75%), #101930;
+  border-radius: 24px;
+  color: white;
+  padding: 28px;
+  box-shadow: 0 16px 42px #1019301c;
+}
+.receiptHead {
+  color: #bcf7d9;
+}
+.receiptHead button {
+  font-size: 13px;
+  color: white;
+}
+.demo h3 {
+  font-size: 26px;
+  margin-top: 28px;
+}
+.demo p,
+.receipt .fineprint {
+  color: #cad7f2;
+}
+.demo p {
+  font-size: 14px;
+  margin: 4px 0 15px;
+}
+.demo button,
+.sums button {
+  padding: 16px 0;
+  font-size: 14px;
+  border-top: 1px solid #ffffff30;
+  width: 100%;
+  text-align: left;
+}
+.demo button strong {
+  white-space: nowrap;
+}
+.receipt .btn {
+  margin: 14px 0 0;
+  background: #c1f879;
+  color: #101930;
+  width: 100%;
+}
+.receipt button:hover {
+  color: #b6f5d6;
+}
+.receipt .btn:hover {
+  background: #fff;
+  color: #101930;
+}
+.receipt .fineprint {
+  margin-bottom: 0;
+}
+.basket {
+  margin: 22px 0;
+  max-height: 30dvh;
+  overflow: auto;
+}
+.basket > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 14px;
+}
+.basket button:first-child {
+  font-size: 18px;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  background: #ffffff24;
+  flex: none;
+}
+.basket button:last-child {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.sums strong {
+  font-size: 20px;
+}
+.mobileQuote {
+  display: none;
+}
+body:has(#estimate[open]),
+body:has(.workPreview[open]) {
+  overflow: hidden;
+}
+#estimate {
+  width: min(540px, 94%);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+}
+#estimate .requestHead {
+  padding: 20px 26px;
+  background: #101930;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.requestHead small {
+  color: #b9f7d8;
+  font-size: 10px;
+}
+.requestHead h3 {
+  margin: 4px 0 0;
+}
+.requestBody {
+  padding: 20px 26px;
+}
+.requestBill {
+  background: #eff3ff;
+  border-radius: 14px;
+  padding: 13px 16px;
+}
+.requestBill > div {
+  padding: 5px 0;
+  font-size: 15px;
+}
+.requestBill strong {
+  white-space: nowrap;
+  color: #2449e9;
+}
+.requestBill p {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+#estimate .lead {
+  border: 0;
+  margin: 12px 0;
+  padding: 0;
+}
+#estimate .lead input,
+#estimate .lead textarea {
+  padding: 11px 14px;
+  background: #fff;
+  border-radius: 12px;
+}
+#estimate .lead small,
+.requestBody .fineprint {
+  font-size: 12px;
+}
+.requestBody .fineprint {
+  margin: 4px 0 14px;
+}
+.altRequest {
+  font-size: 13px;
+}
+@media (max-width: 1030px) {
+  .journeyPanel {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .journeySteps {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .journeySteps button {
+    padding: 16px 10px;
+    font-size: 15px;
+  }
+  .planName,
+  .planRate {
+    font-size: 16px;
+    padding: 14px;
+  }
+  .priceTools {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .priceTools input {
+    max-width: 100%;
+  }
+  .priceLayout {
+    grid-template-columns: minmax(0, 1.6fr) minmax(292px, 1fr);
+  }
+  .receipt {
+    padding: 20px;
+  }
+  .rate {
+    font-size: 14px;
+  }
+  .priceGroup {
+    padding: 18px 14px 6px;
+  }
+  .rateRow {
+    gap: 8px;
+  }
+  .demo button,
+  .basket button:last-child {
+    font-size: 12px;
+  }
+}
+@media (max-width: 800px) {
+  .priceLayout,
+  .planGrid {
+    grid-template-columns: 1fr;
+  }
+  .mobileQuote {
+    position: sticky;
+    bottom: 12px;
+    display: block;
+    background: #2449e9;
+    color: white;
+    border-radius: 40px;
+    padding: 16px;
+    box-shadow: 0 10px 35px #13204238;
+    z-index: 2;
+  }
+  .mobileQuote:hover {
+    color: white;
+  }
+  .receipt {
+    position: static;
+  }
+  .planName,
+  .planRate {
+    padding: 20px;
+  }
+  .priceTools {
+    flex-direction: row;
+    align-items: center;
+  }
+  .workGrid {
+    gap: 16px;
+  }
+  .inspect .workPill,
+  .inspect .zoomWork {
+    padding: 7px 10px;
+    bottom: 8px;
+    font-size: 11px;
+  }
+  .inspect .workPill {
+    left: 8px;
+  }
+  .inspect .zoomWork {
+    right: 8px;
+  }
+  .journeySteps button span {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .journeyPanel,
+  .workGrid {
+    grid-template-columns: 1fr;
+  }
+  .journeyPanel {
+    padding: 18px;
+    gap: 18px;
+    border-radius: 24px;
+  }
+  .journeySteps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .journeySteps button {
+    justify-content: flex-start;
+    font-size: 14px;
+    padding: 11px;
+  }
+  .journeyCopy {
+    padding: 6px;
+    min-height: 255px;
+  }
+  .journeyCopy p {
+    margin: 10px 0 15px;
+    line-height: 1.55;
+  }
+  .journeyCopy h3 {
+    font-size: 29px;
+  }
+  .journeyArt {
+    padding: 14px;
+  }
+  .journeyTiles {
+    padding: 14px 0;
+  }
+  .journeyTiles div {
+    padding: 8px;
+  }
+  .journeyNav button {
+    width: 34px;
+    height: 34px;
+  }
+  .planList {
+    gap: 6px;
+  }
+  .planName,
+  .planRate {
+    font-size: 14px;
+    padding: 14px 10px;
+  }
+  .planName small {
+    display: none;
+  }
+  .planDetail {
+    padding: 22px;
+  }
+  .planDetail ul {
+    font-size: 14px;
+  }
+  .priceTools {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .priceTools button {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+  .priceGroup h3 {
+    font-size: 18px;
+  }
+  .rate {
+    display: grid;
+    gap: 5px;
+    font-size: 15px;
+  }
+  .rate strong {
+    font-size: 14px;
+  }
+  .addRate {
+    width: 42px;
+    height: 42px;
+  }
+  .receipt {
+    padding: 20px;
+  }
+  .requestBody {
+    padding: 14px;
+  }
+  #estimate .requestHead {
+    padding: 14px 18px;
+  }
+  .requestHead h3 {
+    font-size: 20px;
+  }
+  .requestBill > div {
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  .previewCopy {
+    padding: 16px 6px;
+  }
+  .previewCopy h3 {
+    font-size: 24px;
+  }
+  .previewCopy .btn {
+    font-size: 12px;
+    padding: 12px;
+  }
+}
+@media print {
+  #estimate .requestHead {
+    position: static;
+    background: white;
+    color: black;
+  }
+  #estimate .requestHead small {
+    color: black;
+  }
+  #estimate .requestBill > div {
+    padding: 2px 0;
+  }
+  .altRequest,
+  .mobileQuote {
+    display: none;
+  }
+  body:has(#estimate[open]) {
+    overflow: visible;
+  }
+}
+
+.quoteChoice {
+  margin-bottom: 12px;
+  font-size: 16px;
+  background: white;
+  color: #101930;
+  border-color: #cbd5ed;
+}
+@media print {
+  .quoteChoice {
+    display: none;
+  }
+}

@@ -4,7 +4,9 @@ import Contact from "../components/Contact";
 import Quote from "../features/quote/Quote";
 import { wa, services, toggleSelection } from "../features/quote/pricing";
 import { useRef, useState, useEffect } from "react";
-import { Showcase, Story, Packages } from "../Showcase";
+import Process from "../components/Process";
+import Packages from "../features/quote/Packages";
+import { Showcase, Story } from "../Showcase";
 import Films from "../features/portfolio/Films";
 import Ads from "../components/Marketing";
 import Work from "../features/portfolio/Work";
@@ -26,6 +28,8 @@ export default function Home() {
   const [menu, setMenu] = useState(false),
     [selected, set] = useState([]);
   const scope = useRef(null);
+  const quote = useRef(null);
+  const open = (name) => quote.current.open(name);
   useEffect(() => {
     const dismiss = (e) => {
       if (e.key === "Escape" || !e.target.closest?.("header")) setMenu(false);
@@ -86,9 +90,16 @@ export default function Home() {
               </a>
             ))}
           </nav>
-          <a className="btn" href="#pricing" onClick={() => setMenu(false)}>
+          <button
+            className="btn"
+            aria-haspopup="dialog"
+            onClick={() => {
+              setMenu(false);
+              open();
+            }}
+          >
             Get a quote
-          </a>
+          </button>
           <button
             className="menu"
             aria-label="Menu"
@@ -103,14 +114,8 @@ export default function Home() {
         <Showcase projects={projects} images={images} urls={urls} />
         <Workflow />
         <Story images={images} />
-        <Packages
-          select={(name) =>
-            set((old) => [
-              ...old.filter((s) => !groups[0][2].some(([n]) => s === n)),
-              name,
-            ])
-          }
-        />
+        <Process />
+        <Packages open={open} />
         <section id="services">
           <div className="wrap">
             <label>● SERVICES</label>
@@ -132,7 +137,11 @@ export default function Home() {
                         </a>
                       ))}
                   </div>
-                  <a className="priceLink" href={"#price" + i}>
+                  <a
+                    className="priceLink"
+                    onClick={() => quote.current.resetFilters()}
+                    href={"#price" + i}
+                  >
                     View pricing ↓
                   </a>
                 </article>
@@ -140,7 +149,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <Work />
+        <Work open={open} />
         <section className="night" id="industries">
           <div className="wrap">
             <label>● INDUSTRIES</label>
@@ -174,7 +183,8 @@ export default function Home() {
         <Quote
           selected={selected}
           toggle={toggle}
-          open={() => document.querySelector("#estimate").showModal()}
+          ref={quote}
+          clear={() => set([])}
         />
         <section id="faq">
           <div className="wrap split">
@@ -223,6 +233,7 @@ export default function Home() {
       <footer className="wrap bar">
         <Brand />
         <a href="#workflows">Software guides</a>
+        <a href="#packages">Website packages</a>
         <a href="#faq">FAQs</a>
         <a href="#industries">Industries</a>
         <a href="#pricing">Pricing</a>

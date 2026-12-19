@@ -4,12 +4,13 @@ import { projects, images, urls } from "../data/portfolio";
 import Contact from "../components/Contact";
 import Quote from "../features/quote/Quote";
 import { wa, services, toggleSelection } from "../features/quote/pricing";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { price } from "../features/quote/pricing";
 import { Artwork } from "../Showcase";
 import { GuideLinks } from "../features/solutions/Workflow";
 export default function ServicePage({ entry }) {
   const [group, item, , title, summary, example, features, work] = entry;
+  const quote = useRef(null);
   const chosen = groups[group][2][item];
   const [selected, set] = useState([chosen[0]]);
   const project = projects[work];
@@ -29,9 +30,9 @@ export default function ServicePage({ entry }) {
           <a className="return" href="/#services">
             All services
           </a>
-          <a className="btn" href="#pricing">
+          <button className="btn" onClick={() => quote.current.open(chosen[0])}>
             Get a quote ↗
-          </a>
+          </button>
         </div>
       </header>
       <main>
@@ -43,9 +44,12 @@ export default function ServicePage({ entry }) {
             / <a href="/#services">Services</a> / {groups[group][0]}
             <h1>{title}</h1>
             <p>{summary}</p>
-            <a className="btn" href="#pricing">
-              {chosen[1] === null ? "Custom quote" : "From " + price(chosen)} ↘
-            </a>{" "}
+            <button
+              className="btn"
+              onClick={() => quote.current.open(chosen[0])}
+            >
+              {chosen[1] === null ? "Custom quote" : "From " + price(chosen)} ↗
+            </button>{" "}
             <a className="btn outline" href="#contact">
               Discuss your project ↗
             </a>
@@ -101,7 +105,8 @@ export default function ServicePage({ entry }) {
         <Quote
           selected={selected}
           toggle={(s) => toggleSelection(set, s)}
-          open={() => document.querySelector("#estimate").showModal()}
+          ref={quote}
+          clear={() => set([])}
         />
         <div className="wrap related">
           <h2>
