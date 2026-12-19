@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import software from "./assets/software.webp";
-const order = [2, 0, 6, 8, 4, 7, 1, 9, 5, 3];
+import { urls as destinations } from "./data/portfolio";
+const order = [2, 0, 6, 8, 4, 7, 1, 9, 5, 3].filter((id) => destinations[id]);
 export function Artwork({ id, name }) {
   return (
     <div
@@ -104,12 +105,15 @@ export function Showcase({ projects, images, urls }) {
   const [paused, pause] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
+  const [hover, setHover] = useState(false);
+  const [focus, setFocus] = useState(false);
+  const stopped = paused || hover || focus;
   const start = useRef(null);
   useEffect(() => {
-    if (paused) return;
+    if (stopped) return;
     const timer = setTimeout(() => go((pos + 1) % order.length), 5500);
     return () => clearTimeout(timer);
-  }, [pos, paused]);
+  }, [pos, stopped]);
   const id = order[pos];
   const name = projects[id][0];
   const shot = images["./assets/work" + id + ".webp"];
@@ -169,6 +173,10 @@ export function Showcase({ projects, images, urls }) {
             className="window"
             role="region"
             aria-label="Featured websites"
+            onMouseEnter={() => setHover(true)}
+            onMouseLeave={() => setHover(false)}
+            onFocus={(e) => setFocus(e.target.matches(":focus-visible"))}
+            onBlur={() => setFocus(false)}
             onTouchStart={(e) => (start.current = e.touches[0].clientX)}
             onTouchEnd={(e) => {
               const dx = e.changedTouches[0].clientX - start.current;
@@ -212,7 +220,7 @@ export function Showcase({ projects, images, urls }) {
                       {n === pos && (
                         <i
                           style={{
-                            animationPlayState: paused ? "paused" : "running",
+                            animationPlayState: stopped ? "paused" : "running",
                           }}
                         />
                       )}

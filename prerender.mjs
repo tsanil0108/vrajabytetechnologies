@@ -4,6 +4,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { catalog, groups, origin, pagePath } from "./src/catalog.js";
 
+import { guides } from "./src/data/guides.js";
 const template = await readFile("dist/index.html", "utf8");
 const serverDir = "node_modules/.vb-render";
 await build({
@@ -30,14 +31,23 @@ const business = {
   sameAs: ["https://www.instagram.com/vrajabyte_technologies/"],
 };
 const pages = [];
-for (const row of [null, ...catalog]) {
-  const path = row ? pagePath(row) : "/";
+for (const entry of [null, ...catalog, ...guides]) {
+  const row = Array.isArray(entry) ? entry : null;
+  const guide = entry && !row ? entry : null;
+
+  const path = guide ? guide.path : row ? pagePath(row) : "/";
   const url = origin + path;
-  const name = row ? row[3] : "Website Development, CRM & Digital Marketing";
+  const name = guide
+    ? guide.title
+    : row
+      ? row[3]
+      : "Website Development, CRM & Digital Marketing";
   const title = name + " | VrajaByte Technologies";
-  const desc = row
-    ? row[4]
-    : "Explore websites, custom software, Android apps, WhatsApp automation and Google & Meta Ads for Indian businesses. See our work and get a quote.";
+  const desc = guide
+    ? guide.summary
+    : row
+      ? row[4]
+      : "Explore websites, custom software, Android apps, WhatsApp automation and Google & Meta Ads for Indian businesses. See our work and get a quote.";
   const graph = [
     business,
     {
@@ -93,11 +103,36 @@ for (const row of [null, ...catalog]) {
       },
     );
   }
+  if (guide) {
+    graph.push(
+      {
+        "@type": "Article",
+        headline: name,
+        url,
+        description: desc,
+        author: { "@id": business["@id"] },
+        publisher: { "@id": business["@id"] },
+        mainEntityOfPage: { "@id": url + "#page" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: origin + "/",
+          },
+          { "@type": "ListItem", position: 2, name, item: url },
+        ],
+      },
+    );
+  }
   const metadata = `<title>${escape(title)}</title>
  <meta name="description" content="${escape(desc)}">
  <link rel="canonical" href="${url}">
  <meta name="robots" content="index,follow,max-image-preview:large">
- <meta property="og:type" content="website"><meta property="og:locale" content="en_IN">
+ <meta property="og:type" content="${guide ? "article" : "website"}"><meta property="og:locale" content="en_IN">
  <meta property="og:site_name" content="VrajaByte Technologies">
  <meta property="og:url" content="${url}"><meta property="og:title" content="${escape(title)}">
  <meta property="og:description" content="${escape(desc)}">
