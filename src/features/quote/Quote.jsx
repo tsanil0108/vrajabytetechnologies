@@ -1,3 +1,4 @@
+import { features } from "./scope";
 import Export from "./Export";
 import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import { groups } from "../../catalog";
@@ -21,7 +22,7 @@ function estimate(names) {
   return { items, amount, once, recurring, custom };
 }
 
-function Request({ names, reset }) {
+function Request({ names, reset, brief, months }) {
   const dialog = useRef(null);
   const [client, setClient] = useState("");
   const [issued, issue] = useState(newReference);
@@ -40,13 +41,24 @@ function Request({ names, reset }) {
     return { date, ref: "VBT-" + date.slice(-4) + "-" + id };
   }
   const [choice, choose] = useState(groups[0][2][1][0]);
-  const { items, amount } = estimate(names.length ? names : [choice]);
+  const { items, amount, once, recurring, custom } = estimate(
+    names.length ? names : [choice],
+  );
+  const projection =
+    months > 1 && recurring
+      ? months +
+        " months including one-time fees: " +
+        money(once + months * recurring) +
+        (custom ? " + video quote" : "")
+      : "";
   const title = items.map(([name]) => name).join(", ");
   const message = [
     issued.ref,
+    ...(brief ? [brief] : []),
     "Please quote for:",
     ...items.map((item) => item[0] + " — " + price(item)),
     "Starting estimate: " + amount,
+    ...(projection ? [projection] : []),
     note,
   ].join("\n");
   useEffect(() => {
@@ -103,6 +115,8 @@ function Request({ names, reset }) {
           ))}
           {items.length > 1 && <p>{amount}</p>}
         </div>
+        {projection && <p className="briefSummary">{projection}</p>}
+        {brief && <p className="briefSummary">{brief}</p>}
         <LeadForm
           onClientChange={setClient}
           quote={{ title, details: message }}
@@ -119,7 +133,7 @@ function Request({ names, reset }) {
           >
             WhatsApp ↗
           </a>
-          <Export data={{ ...issued, client, items }} />
+          <Export data={{ ...issued, client, items, months, brief }} />
         </div>
       </div>
     </dialog>
@@ -128,16 +142,21 @@ function Request({ names, reset }) {
 
 export default function Quote({ ref, selected, toggle, clear }) {
   const [request, setRequest] = useState(null);
+  const [brief, setBrief] = useState("");
+  const [category, pick] = useState(-1);
+  const [months, period] = useState(1);
   const [search, find] = useState("");
   const [mode, filter] = useState("All");
   useImperativeHandle(
     ref,
     () => ({
       resetFilters() {
+        pick(-1);
         find("");
         filter("All");
       },
-      open(name) {
+      open(name, plan = "") {
+        setBrief(plan);
         setRequest(name ? [name] : []);
       },
     }),
@@ -145,11 +164,13 @@ export default function Quote({ ref, selected, toggle, clear }) {
   );
   const { items, once, recurring, custom } = estimate(selected);
   const matches = (item, group) =>
-    (group + " " + item[0])
+    (category === -1 || groups[category][0] === group) &&
+    (group + " " + item[0] + " " + features[item[0]].join(" "))
       .toLowerCase()
       .includes(search.trim().toLowerCase()) &&
     (mode === "All" || (mode === "Monthly" ? item[2] : !item[2]));
   const reset = () => {
+    pick(-1);
     find("");
     filter("All");
   };
@@ -162,16 +183,44 @@ export default function Quote({ ref, selected, toggle, clear }) {
           Build your <em>estimate.</em>
         </h2>
         <p className="qHelp">
-          Tap a price to request a quote. Use <b>＋</b> to combine services and
-          see your starting total.
+          Choose a price for a quick quote, or use <b>＋</b> to put a few
+          services together. See what you’ll pay upfront and what repeats each
+          month.
         </p>
+        <div
+          className="categories"
+          role="group"
+          aria-label="Service categories"
+        >
+          {[
+            "All services",
+            "Websites",
+            "Software",
+            "Apps",
+            "Advertising",
+            "Automation",
+            "Brand & video + SEO",
+          ].map((c, i) => (
+            <button
+              key={c}
+              aria-pressed={category === i - 1}
+              onClick={() => {
+                pick(i - 1);
+                find("");
+                filter("All");
+              }}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
         <div className="priceLayout">
           <div className="priceList">
             <div className="priceTools">
               <input
                 type="search"
                 aria-label="Find a service"
-                placeholder="Search services…"
+                placeholder="Search by service or feature"
                 value={search}
                 onChange={(e) => find(e.target.value)}
               />
@@ -187,7 +236,7 @@ export default function Quote({ ref, selected, toggle, clear }) {
                 ))}
               </div>
             </div>
-            {groups.map(([title, , options], i) => {
+            {groups.map(([title, intro, options], i) => {
               const list = options.filter((item) => matches(item, title));
               return (
                 <div
@@ -198,7 +247,10 @@ export default function Quote({ ref, selected, toggle, clear }) {
                 >
                   <h3>
                     <small>0{i + 1}</small>
-                    {title}
+                    <span>
+                      {title}
+                      <span className="groupIntro">{intro}</span>
+                    </span>
                   </h3>
                   {list.map((item) => {
                     const [name] = item,
@@ -206,26 +258,41 @@ export default function Quote({ ref, selected, toggle, clear }) {
                     return (
                       <div
                         key={name}
-                        className={"rateRow" + (added ? " picked" : "")}
+                        className={"priceEntry" + (added ? " picked" : "")}
                       >
-                        <button
-                          className="rate"
-                          aria-haspopup="dialog"
-                          onClick={() => setRequest([name])}
-                        >
-                          <span>{name}</span>
-                          <strong>
-                            {price(item)} <i>↗</i>
-                          </strong>
-                        </button>
-                        <button
-                          className="addRate"
-                          aria-label={(added ? "Remove " : "Add ") + name}
-                          aria-pressed={added}
-                          onClick={() => toggle(name)}
-                        >
-                          {added ? "✓" : "＋"}
-                        </button>
+                        <div className="rateRow">
+                          <button
+                            className="rate"
+                            aria-haspopup="dialog"
+                            onClick={() => setRequest([name])}
+                          >
+                            <span>{name}</span>
+                            <strong>
+                              {price(item)} <i>↗</i>
+                            </strong>
+                          </button>
+                          <button
+                            className="addRate"
+                            aria-label={(added ? "Remove " : "Add ") + name}
+                            aria-pressed={added}
+                            onClick={() => toggle(name)}
+                          >
+                            {added ? "✓" : "＋"}
+                          </button>
+                        </div>
+                        <details className="rateDetails">
+                          <summary>What’s included?</summary>
+                          <ul>
+                            {features[name].map((f) => (
+                              <li key={f}>{f}</li>
+                            ))}
+                          </ul>
+                          {name === "AI video production" && (
+                            <a href="/services/ai-video-production/#films">
+                              Watch the client films ↗
+                            </a>
+                          )}
+                        </details>
                       </div>
                     );
                   })}
@@ -240,7 +307,11 @@ export default function Quote({ ref, selected, toggle, clear }) {
           </div>
           <aside className="receipt">
             <div className="receiptHead">
-              <small>YOUR ESTIMATE / {items.length}</small>
+              <small>
+                {items.length
+                  ? "YOUR ESTIMATE / " + items.length
+                  : "SAMPLE ESTIMATE"}
+              </small>
               {items.length > 0 && <button onClick={clear}>Clear all</button>}
             </div>
             {items.length ? (
@@ -263,7 +334,9 @@ export default function Quote({ ref, selected, toggle, clear }) {
             ) : (
               <div className="demo">
                 <h3>Website + Meta Ads</h3>
-                <p>Example for a local business</p>
+                <p>
+                  A site for your business and a campaign to bring people to it.
+                </p>
                 {demo.map((item) => (
                   <button key={item[0]} onClick={() => setRequest([item[0]])}>
                     {item[0]}
@@ -283,6 +356,30 @@ export default function Quote({ ref, selected, toggle, clear }) {
                   <button onClick={() => setRequest(selected)}>
                     Monthly <strong>{money(recurring)}</strong>
                   </button>
+                )}
+                {recurring > 0 && (
+                  <div className="forecast">
+                    <div role="group" aria-label="Estimate period">
+                      {[1, 3, 6, 12].map((n) => (
+                        <button
+                          key={n}
+                          aria-pressed={months === n}
+                          onClick={() => period(n)}
+                        >
+                          {n} mo
+                        </button>
+                      ))}
+                    </div>
+                    <span>
+                      {months === 1 ? "First month" : months + " months"}
+                      {once ? " incl. setup" : ""}
+                    </span>
+                    <strong>{money(once + months * recurring)}</strong>
+                    <small>
+                      For planning only. Excludes ad spend
+                      {custom ? " and video production" : ""}.
+                    </small>
+                  </div>
                 )}
                 {custom && (
                   <button onClick={() => setRequest(selected)}>
@@ -310,7 +407,17 @@ export default function Quote({ ref, selected, toggle, clear }) {
             </button>
           )}
         </div>
-        {request && <Request names={request} reset={() => setRequest(null)} />}
+        {request && (
+          <Request
+            names={request}
+            brief={brief}
+            months={request === selected ? months : 1}
+            reset={() => {
+              setRequest(null);
+              setBrief("");
+            }}
+          />
+        )}
       </div>
     </section>
   );

@@ -51,57 +51,66 @@ export default function ServicePage({ entry }) {
             >
               {chosen[1] === null ? "Custom quote" : "From " + price(chosen)} ↗
             </button>{" "}
-            <a className="btn outline" href="#contact">
-              Discuss your project ↗
+            <a
+              className="btn outline"
+              href={entry[2] === "ai-video-production" ? "#films" : "#contact"}
+            >
+              {entry[2] === "ai-video-production"
+                ? "Watch client films ↓"
+                : "Discuss your project ↗"}
             </a>
           </div>
         </div>
-        {entry[2] === "ai-video-production" && <Films detail />}
-        <section className="wrap deep">
-          <div>
-            <label>HOW WE WORK</label>
-            <h2>
-              Planning your <em>project.</em>
-            </h2>
-            <p>{example}</p>
-          </div>
-          <div className="scopeList">
-            <h3>What we can include</h3>
-            {features.map((f, i) => (
-              <div key={f}>
-                <b>0{i + 1}</b> {f}
-              </div>
-            ))}
-          </div>
-          {project && urls[work] && (
-            <a
-              href={urls[work]}
-              target="_blank"
-              rel="noreferrer"
-              className="project"
-            >
-              <div className="screen">
-                {shot ? (
-                  <img src={shot} loading="lazy" alt={project[0]} />
-                ) : (
-                  <Artwork id={work} name={project[0]} />
-                )}
-              </div>
-              <h3>{project[0]} ↗</h3>
-              <p>{project[1]}</p>
-            </a>
-          )}
-          <div>
-            <label>BEFORE WE QUOTE</label>
-            <h3>What should I send?</h3>
-            <p>
-              Share your current website or a brief, the customers you want to
-              reach and your timeline. We’ll confirm what the starting price
-              covers and quote any extras separately.
-            </p>
-            <a href="/#projects">See our portfolio ↗</a>
-          </div>
-        </section>
+        {entry[2] === "ai-video-production" && (
+          <Films detail open={(plan) => quote.current.open(chosen[0], plan)} />
+        )}
+        {entry[2] !== "ai-video-production" && (
+          <section className="wrap deep">
+            <div>
+              <label>HOW WE WORK</label>
+              <h2>
+                Planning your <em>project.</em>
+              </h2>
+              <p>{example}</p>
+            </div>
+            <div className="scopeList">
+              <h3>What we can include</h3>
+              {features.map((f, i) => (
+                <div key={f}>
+                  <b>0{i + 1}</b> {f}
+                </div>
+              ))}
+            </div>
+            {project && urls[work] && (
+              <a
+                href={urls[work]}
+                target="_blank"
+                rel="noreferrer"
+                className="project"
+              >
+                <div className="screen">
+                  {shot ? (
+                    <img src={shot} loading="lazy" alt={project[0]} />
+                  ) : (
+                    <Artwork id={work} name={project[0]} />
+                  )}
+                </div>
+                <h3>{project[0]} ↗</h3>
+                <p>{project[1]}</p>
+              </a>
+            )}
+            <div>
+              <label>BEFORE WE QUOTE</label>
+              <h3>What should I send?</h3>
+              <p>
+                Share your current website or a brief, the customers you want to
+                reach and your timeline. We’ll confirm what the starting price
+                covers and quote any extras separately.
+              </p>
+              <a href="/#projects">See our portfolio ↗</a>
+            </div>
+          </section>
+        )}
         <GuideLinks group={group} />
         <Quote
           selected={selected}

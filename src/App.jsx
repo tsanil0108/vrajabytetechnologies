@@ -1,3 +1,5 @@
+import Tips from "./components/Tips";
+
 import { catalog, pagePath } from "./catalog.js";
 import CookieChoices from "./components/CookieChoices";
 import Home from "./pages/Home";
@@ -12,6 +14,7 @@ import "./styles/media.css";
 import "./styles/estimates.css";
 
 import "./styles/experience.css";
+import "./styles/showroom.css";
 export default function App({ path = globalThis.location?.pathname || "/" }) {
   const guide = guides.find((g) => g.path === path.replace(/\/?$/, "/"));
 
@@ -26,6 +29,7 @@ export default function App({ path = globalThis.location?.pathname || "/" }) {
         <Home />
       )}
       <CookieChoices />
+      <Tips />
     </>
   );
 }

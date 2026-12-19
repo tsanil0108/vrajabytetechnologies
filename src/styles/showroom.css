@@ -1,0 +1,430 @@
+.hero .aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background:
+    linear-gradient(115deg, #fff9, transparent 55%),
+    radial-gradient(ellipse at 99% 75%, #76e6ed96, transparent 40%);
+}
+.aura span {
+  position: absolute;
+  width: 82%;
+  height: 116%;
+  top: -50%;
+  right: -10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #8e73ff87, transparent);
+}
+.aura span + span {
+  top: 58%;
+  left: -20%;
+  background: radial-gradient(closest-side, #61edbb75, transparent);
+}
+.hero .skyLines {
+  stroke: #4257c32b;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aura:not(.frozen) span {
+    animation: flowLight 10s ease-in-out infinite alternate;
+  }
+  .aura:not(.frozen) span + span {
+    animation-delay: -6s;
+  }
+  @keyframes flowLight {
+    to {
+      transform: translate(-12%, 16%) scale(1.22);
+    }
+  }
+  .siteTip,
+  .siteTip a span,
+  .priceGroup:not([hidden]),
+  .rateDetails[open] ul {
+    animation: arrive 0.35s ease-out both;
+  }
+}
+#home #pricing {
+  background:
+    radial-gradient(ellipse 65% 440px at 94% 0, #d7d9ff, transparent),
+    linear-gradient(#edf3ff, #f7f8fc);
+}
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 28px;
+}
+.categories button {
+  background: #ffffffcc;
+  font-size: 14px;
+  border: 1px solid #d7def2;
+  border-radius: 24px;
+  padding: 12px 18px;
+}
+.categories button[aria-pressed="true"] {
+  color: white;
+  background: #2449e9;
+  border-color: #2449e9;
+  box-shadow: 0 5px 14px #294eeb22;
+}
+.priceTools {
+  padding: 7px 10px;
+  background: #ffffffaa;
+  border: 1px solid #dce2f0;
+  border-radius: 19px;
+}
+.priceTools input {
+  border-color: transparent;
+  background: #edf1fa;
+}
+.priceGroup {
+  box-shadow: 0 10px 35px #193a8209;
+  padding-top: 22px;
+}
+.priceGroup h3 small {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  font-size: 15px;
+  border-radius: 14px;
+}
+.priceGroup:nth-of-type(odd) h3 small {
+  background: #dbf8ef;
+  color: #086748;
+}
+.groupIntro {
+  display: block;
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #52617a;
+  margin-top: 3px;
+}
+.priceGroup h3 {
+  margin-bottom: 18px;
+}
+.priceEntry {
+  padding: 12px 10px;
+  margin: 0 -10px;
+  border-top: 1px solid #e7ebf4;
+}
+.priceEntry.picked {
+  background: #f0fbf6;
+  border-radius: 12px;
+}
+.priceEntry .rateRow {
+  border: 0;
+}
+.rate {
+  padding: 5px 0;
+  font-size: 16px;
+}
+.rateDetails {
+  border: none;
+  padding: 0;
+  color: #50607d;
+  font-size: 13px;
+}
+.rateDetails summary {
+  width: fit-content;
+  padding: 4px 0;
+  list-style: none;
+}
+.rateDetails summary::-webkit-details-marker {
+  display: none;
+}
+.rateDetails summary:after {
+  content: " ＋";
+  color: #2449e9;
+}
+.rateDetails[open] summary:after {
+  content: " −";
+}
+.rateDetails ul {
+  padding-left: 18px;
+  line-height: 1.85;
+  margin: 6px 0;
+}
+.rateDetails li::marker {
+  color: #284cea;
+}
+.rateDetails a {
+  color: #2449e9;
+}
+.receipt {
+  background:
+    radial-gradient(ellipse at 100% 0, #3d52ac, transparent 65%), #0c1632;
+}
+.forecast {
+  padding: 15px;
+  background: #ffffff10;
+  border-radius: 16px;
+  display: grid;
+  gap: 6px;
+  margin: 6px 0;
+}
+.forecast > div {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.sums .forecast button {
+  font-size: 12px;
+  display: block;
+  text-align: center;
+  border: 0;
+  padding: 9px 2px;
+  background: #ffffff12;
+  border-radius: 10px;
+}
+.sums .forecast button[aria-pressed="true"] {
+  background: #dbebff;
+  color: #12284c;
+}
+.forecast span,
+.forecast small {
+  font-size: 12px;
+  color: #dae3fb;
+}
+.sums .forecast strong {
+  font-size: 28px;
+  color: #bcf7d9;
+}
+@media (min-width: 901px) {
+  .receipt {
+    max-height: calc(100dvh - 142px);
+    overflow: auto;
+  }
+}
+#home .filmSection {
+  background:
+    radial-gradient(ellipse at 70% 15%, #442f81, transparent 48%),
+    radial-gradient(ellipse at 0 60%, #113d50, transparent 54%), #0b1025;
+}
+.filmLayout {
+  gap: clamp(18px, 2vw, 32px);
+}
+.filmSection figure {
+  padding: 12px;
+  border-radius: 30px;
+  background: linear-gradient(130deg, #ffffff1c, #ffffff08);
+  border: 1px solid #ffffff26;
+}
+.filmSection figcaption {
+  padding: 19px 8px 10px;
+}
+.filmIntro .watchHint {
+  font-size: 15px;
+  color: #a9f9cf;
+  margin: 24px 0;
+}
+.filmMore {
+  display: block;
+  margin-top: 20px;
+  font-size: 14px;
+  color: white;
+}
+.filmMore:hover,
+.filmSection figcaption a:hover {
+  color: #abf8c9;
+}
+.cuts {
+  display: grid;
+  gap: 3px;
+  margin: 12px 0 18px;
+}
+.cuts button {
+  color: #e2e8ff;
+  text-align: left;
+  padding: 10px 6px;
+  font-size: 13px;
+  border-top: 1px solid #ffffff20;
+}
+.cuts button span {
+  font: 13px monospace;
+  color: #aff8ce;
+  margin-right: 15px;
+}
+.cuts button:is([aria-pressed="true"], :hover) {
+  background: #b4ffe323;
+  border-radius: 8px;
+  color: white;
+}
+.videoPlan {
+  margin-top: 60px;
+  border-top: 1px solid #ffffff36;
+  padding-top: 54px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 7%;
+  align-items: center;
+}
+.videoPlan p {
+  color: #cbd4ec;
+}
+.videoPlan em,
+.videoPlan label {
+  color: #abf8c9;
+}
+.videoPlan h2 {
+  font-size: clamp(39px, 4.5vw, 64px);
+}
+.planForm {
+  border-radius: 28px;
+  padding: clamp(18px, 3vw, 38px);
+  background: #f3f6ff;
+  color: #111c35;
+}
+.planForm h3 {
+  margin-top: 0;
+}
+.planForm label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 13px 0;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: #283556;
+  text-transform: none;
+}
+.planForm select {
+  width: 63%;
+  font-size: 16px;
+  background: white;
+  color: #142852;
+  border: 1px solid #ccd4ed;
+  padding: 13px 8px;
+}
+.planForm .btn {
+  width: 100%;
+  margin-top: 10px;
+}
+.briefSummary {
+  font-size: 14px;
+  background: #e7f2ff;
+  padding: 12px;
+  border-radius: 14px;
+}
+.siteTip {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  right: 18px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  color: #12213b;
+  background: #fff;
+  border-radius: 22px;
+  padding: 10px;
+  box-shadow: 0 12px 46px #08193630;
+  border: 1px solid #d8e0f6;
+  max-width: calc(100% - 36px);
+}
+.siteTip a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #556281;
+  padding-right: 8px;
+}
+.siteTip strong {
+  display: block;
+  color: #1844d2;
+  font-size: 14px;
+  margin-top: 3px;
+}
+.siteTip a span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 15px;
+  color: #bbffda;
+  background: #112146;
+  font-size: 15px;
+}
+.siteTip button {
+  width: 36px;
+  height: 40px;
+  font-size: 19px;
+}
+.quietTips .siteTip,
+body:has(
+    .privacyBox,
+    dialog[open],
+    header [aria-expanded="true"],
+    input:focus,
+    textarea:focus,
+    select:focus
+  )
+  .siteTip {
+  display: none;
+}
+@media (max-width: 900px) {
+  .videoPlan {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+@media (max-width: 650px) {
+  .categories {
+    gap: 5px;
+    margin: 16px 0;
+  }
+  .categories button {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .priceTools {
+    align-items: stretch;
+  }
+  .priceTools input {
+    max-width: 100%;
+    width: 100%;
+  }
+  .priceTools > div {
+    justify-content: space-between;
+  }
+  .priceTools button {
+    padding: 10px 8px;
+  }
+  .priceEntry {
+    padding: 10px 8px;
+    margin: 0 -7px;
+  }
+  .groupIntro {
+    font-size: 12px;
+  }
+  .filmSection figure {
+    max-width: 350px;
+  }
+  .filmLayout {
+    gap: 28px;
+  }
+  .siteTip {
+    padding: 8px;
+    right: 10px;
+    max-width: calc(100% - 20px);
+  }
+  .siteTip a {
+    gap: 8px;
+  }
+  .siteTip strong {
+    font-size: 13px;
+  }
+  .siteTip a span {
+    width: 34px;
+    height: 36px;
+  }
+}
+@media print {
+  .siteTip {
+    display: none;
+  }
+}

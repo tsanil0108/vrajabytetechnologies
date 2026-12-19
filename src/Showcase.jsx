@@ -123,6 +123,10 @@ export function Showcase({ projects, images, urls }) {
   return (
     <>
       <div className="hero">
+        <div aria-hidden="true" className={"aura" + (paused ? " frozen" : "")}>
+          <span />
+          <span />
+        </div>
         <svg
           className={"skyLines" + (paused ? " still" : "")}
           viewBox="0 0 1440 720"

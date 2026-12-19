@@ -1,31 +1,5 @@
 import { jsPDF } from "jspdf";
-import { catalog, groups } from "../../catalog";
-
-const features = Object.fromEntries(
-  catalog.map(([g, i, , , , , list]) => [groups[g][2][i][0], list]),
-);
-Object.assign(features, {
-  "Basic website": [
-    "Business introduction",
-    "Services overview",
-    "Contact and WhatsApp links",
-  ],
-  "Custom website": [
-    "Custom screens",
-    "Workflow design",
-    "Integration planning",
-  ],
-  "Android + iOS app": [
-    "Android and iOS interfaces",
-    "Backend integration",
-    "Device testing",
-  ],
-  "Google + Meta Ads": [
-    "Google Search campaigns",
-    "Facebook and Instagram ads",
-    "Lead reporting",
-  ],
-});
+import { features } from "./scope";
 const navy = "#203c63",
   orange = "#f58429",
   ink = "#142334",
@@ -55,7 +29,14 @@ function clientLabel(doc, name, x, y, width) {
   doc.addImage(part, "PNG", x, y - 13, Math.min(width, length / 4.6), 90 / 4.6);
 }
 
-export function makeQuotation({ items, client, ref, date }) {
+export function makeQuotation({
+  items,
+  client,
+  ref,
+  date,
+  months = 1,
+  brief = "",
+}) {
   const doc = new jsPDF({ unit: "pt", format: "a4", compress: true });
   doc.setProperties({
     title: "VrajaByte Technologies | " + ref,
@@ -167,7 +148,9 @@ export function makeQuotation({ items, client, ref, date }) {
   scope();
   for (const [index, [name, value, monthly]] of items.entries()) {
     const desc =
-      features[name]?.join("  /  ") || "Scope to be confirmed with the client.";
+      (brief ? clean(brief.replace("•", "-")) + " / " : "") +
+      (features[name]?.join("  /  ") ||
+        "Scope to be confirmed with the client.");
     const cells = [wrap(name, 112, size, "bold"), wrap(desc, 275, size)];
     const h = Math.max(
       compact ? 20 : 30,
@@ -213,13 +196,15 @@ export function makeQuotation({ items, client, ref, date }) {
   if (custom) rows.push(["AI video production", "Quoted separately"]);
   rows.push(["Special discount", "None applied"]);
   rows.push([
-    once && monthly
-      ? "First month including setup"
-      : monthly
-        ? "Monthly estimate"
-        : "Project estimate",
+    monthly && months > 1
+      ? months + " month estimate" + (once ? " including setup" : "")
+      : once && monthly
+        ? "First month including setup"
+        : monthly
+          ? "Monthly estimate"
+          : "Project estimate",
     once || monthly
-      ? cash(once + monthly) + (custom ? " + video quote" : "")
+      ? cash(once + months * monthly) + (custom ? " + video quote" : "")
       : "Custom quote",
   ]);
   if (y + rows.length * 22 + 234 > 799) {
